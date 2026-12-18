@@ -5,7 +5,7 @@ decisions are in `ARCHITECTURE.md`.
 
 ## Content
 
-- Every fact in `src/data/projects.yaml` must trace to the master resume's Project Library
+- Every fact in `src/data/projects.yaml`, `src/data/catalog.ts` and `src/data/career.ts` must trace to the master resume's Project Library
   (`Port/tools/job-search-pipeline/resume/pm-cv-master.md`). Change the master first, then this file.
 - Public-site limits: revenue as percentages or multiples only, never rupees; no internal machine addresses, editor
   names, unpublished stories or keys; anything not live is labelled Pilot or "Built, not live".
@@ -20,11 +20,15 @@ decisions are in `ARCHITECTURE.md`.
 
 All styles live in `src/styles/global.css`. Keep it free of patchwork:
 
-- Tokens only in `:root`. Section themes (`.theme-*`) set colour variables only (`--bg`, `--fg`, `--muted`,
-  `--accent`, `--rule`) and never style a component.
+- Tokens only in `:root`. Section themes (`.theme-*`) set colour variables only (`--bg`, `--fg`, `--accent`,
+  `--figure`; `--muted` and `--rule` are mixed from them) and never style a component.
 - One block per element, with flat class selectors. A component's responsive and short-screen variants sit directly
   after its base block. No descendant selectors that restyle another component, no element selectors competing with
-  classes, no `!important`, no inline styles except CSS custom properties passed from data (for example `--key`).
+  classes, no `!important`, no inline styles except CSS custom properties passed from data.
 - To change a component, edit its own block. If two blocks set the same property on the same element, merge them
   in the same change. Delete rules for classes that are no longer used.
-- Shared behaviour gets one utility (for example `.short-hide`), not a copy per component.
+- Shared behaviour gets one utility (for example `.short-hide`), not a copy per component. Utilities sit at the end of the file so they
+  win over component display values without `!important`.
+- Colours: only the brand tokens in `:root` hold colour values (five site colours, white for logo tiles, and the
+  Deccan Herald and Prajavani colours, which are used only on publication badges). Everything else references a token or a
+  `color-mix()` of tokens. Do not add a new hex value; if a new colour seems needed, ask first.

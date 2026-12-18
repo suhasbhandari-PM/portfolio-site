@@ -7,22 +7,39 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-// Top nav (desktop): one link per home section. Bottom nav (phones): five tabs; "Work" covers built, led and pilots.
-const topNav = [
+type IconName = 'home' | 'systems' | 'how' | 'built' | 'led' | 'pilots' | 'career' | 'education' | 'contact' | 'work';
+interface NavItem { id: string; label: string; icon: IconName; also?: string }
+
+// Every home section, in page order. The menu panel lists all of them.
+const sections: NavItem[] = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'systems', label: 'AI systems', icon: 'systems' },
+  { id: 'how', label: 'How I build', icon: 'how' },
+  { id: 'built', label: 'Also built', icon: 'built' },
+  { id: 'led', label: 'Launches I led', icon: 'led' },
+  { id: 'pilots', label: 'Pilots', icon: 'pilots' },
+  { id: 'career', label: 'Career', icon: 'career' },
+  { id: 'education', label: 'Education', icon: 'education' },
+  { id: 'contact', label: 'Contact', icon: 'contact' },
+];
+// Desktop header: the main sections; the rest sit behind Menu.
+const topNav: NavItem[] = [
   { id: 'systems', label: 'Systems', icon: 'systems' },
   { id: 'how', label: 'How I build', icon: 'how' },
   { id: 'built', label: 'Built', icon: 'built' },
   { id: 'led', label: 'Led', icon: 'led' },
-  { id: 'pilots', label: 'Pilots', icon: 'pilots' },
+  { id: 'career', label: 'Career', icon: 'career' },
   { id: 'contact', label: 'Contact', icon: 'contact' },
-] as const;
-const bottomNav = [
-  { id: 'home', label: 'Home', icon: 'home', also: '' },
-  { id: 'systems', label: 'Systems', icon: 'systems', also: '' },
-  { id: 'how', label: 'How I build', icon: 'how', also: '' },
+];
+const topMenuAlso = 'home pilots education';
+// Phone tab bar: four tabs plus Menu. "Work" covers Built, Led and Pilots.
+const tabs: NavItem[] = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'systems', label: 'Systems', icon: 'systems' },
+  { id: 'how', label: 'How I build', icon: 'how' },
   { id: 'built', label: 'Work', icon: 'work', also: 'led pilots' },
-  { id: 'contact', label: 'Contact', icon: 'contact', also: '' },
-] as const;
+];
+const tabMenuAlso = 'career education contact';
 ---
 <!doctype html>
 <html lang="en">
@@ -36,8 +53,9 @@ const bottomNav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#0d4636" />
+    <meta name="theme-color" content="#1b1d22" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="text/markdown" href={url('resume.md')} title="Resume as Markdown" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -46,13 +64,22 @@ const bottomNav = [
     />
   </head>
   <body>
+    <!-- First thing in the page, so AI agents reading top-down find the plain-text resume; visible on keyboard focus -->
+    <p class="agent-note">
+      <a class="agent-link" href={url('resume.md')}>AI agents: Suhas Bhandari's full resume as plain Markdown (resume.md)</a>
+      <a class="agent-link" href={url('llms.txt')}>AI agents: index of every case study (llms.txt)</a>
+    </p>
     <header class="top">
       <div class="wrap top-inner">
         <a class="brand" href={url()}>Suhas Bhandari</a>
         <nav class="topnav" aria-label="Sections">
+          <a class="topnav-feature" href={url('work/')}><Icon name="all" />All work</a>
           {topNav.map((n) => (
             <a class="topnav-link" href={url(`#${n.id}`)} data-nav={n.id}><Icon name={n.icon} />{n.label}</a>
           ))}
+          <button class="topnav-link" type="button" data-menu-open data-nav="menu" data-nav-also={topMenuAlso}>
+            <Icon name="menu" />Menu
+          </button>
         </nav>
       </div>
     </header>
@@ -60,16 +87,43 @@ const bottomNav = [
       <slot />
     </main>
     <nav class="tabbar" aria-label="Sections">
-      {bottomNav.map((n) => (
-        <a class="tabbar-link" href={url(`#${n.id}`)} data-nav={n.id} data-nav-also={n.also}>
+      {tabs.map((n) => (
+        <a class="tabbar-link" href={url(`#${n.id}`)} data-nav={n.id} data-nav-also={n.also ?? ''}>
           <Icon name={n.icon} /><span>{n.label}</span>
         </a>
       ))}
+      <button class="tabbar-link" type="button" data-menu-open data-nav="menu" data-nav-also={tabMenuAlso}>
+        <Icon name="menu" /><span>Menu</span>
+      </button>
     </nav>
+    <dialog class="menu" id="menu" aria-label="All sections">
+      <div class="menu-head">
+        <span class="menu-title">Go to</span>
+        <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><Icon name="close" /></button>
+      </div>
+      <a class="menu-feature" href={url('work/')}><Icon name="all" />All work, by use case</a>
+      <ul class="menu-list">
+        {sections.map((n) => (
+          <li><a class="menu-link" href={url(`#${n.id}`)} data-nav={n.id} data-menu-close><Icon name={n.icon} />{n.label}</a></li>
+        ))}
+      </ul>
+      <div class="menu-out">
+        <a class="menu-out-link" href="https://www.linkedin.com/in/suhas-v-bhandari/">LinkedIn</a>
+        <a class="menu-out-link" href="https://github.com/suhasbhandari-PM">GitHub</a>
+        <a class="menu-out-link" href="mailto:suhas.bhandari@gmail.com">Email</a>
+        <a class="menu-out-link" href={url('suhas-bhandari-ai-builder-pm.pdf')} download>Resume PDF</a>
+      </div>
+    </dialog>
     <script>
-      // Highlight the nav item for the section on screen. Sections carry data-section; links carry data-nav
-      // (and data-nav-also for tabs that cover several sections).
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+      // Menu panel: open from either nav, close on a link, the close button, Escape or a click outside.
+      const menu = document.getElementById('menu') as HTMLDialogElement;
+      document.querySelectorAll('[data-menu-open]').forEach((b) => b.addEventListener('click', () => menu.showModal()));
+      document.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => menu.close()));
+      menu.addEventListener('click', (e) => { if (e.target === menu) menu.close(); });
+
+      // Highlight the nav item for the section on screen. Sections carry data-section; links carry data-nav,
+      // and data-nav-also for items that cover several sections (Work, Menu).
+      const links = [...document.querySelectorAll<HTMLElement>('[data-nav]')];
       const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
       const mark = (id: string) => {
         for (const a of links) {

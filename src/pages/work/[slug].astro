@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib';
+import Pubs from '../../components/Pubs.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -12,11 +13,11 @@ const { p } = Astro.props;
 const d = p.data;
 ---
 <Base title={`${d.title} | Suhas Bhandari`} description={d.summary}>
-  <section class="fold-auto theme-ele">
+  <section class="fold-auto theme-dark">
     <div class="wrap">
-      <a class="back" href={url('#systems')}>Back to all work</a>
+      <a class="back" href={url('work/')}>Back to all work</a>
       <h1 class="title">{d.title}</h1>
-      <p class="facts"><span>{d.status}</span><span>{d.role}</span><span>{d.org}</span><span>Build complexity {d.complexity} of 5</span></p>
+      <p class="facts"><span>{d.status}</span><span>{d.role}</span><Pubs org={d.org} /><span>Build complexity {d.complexity} of 5</span></p>
       {d.metrics.length > 0 && (
         <ul class="figures" aria-label="Results">
           {d.metrics.map((m) => <li class="figure"><span class="figure-value">{m.value}</span><span class="figure-label">{m.label}</span></li>)}
@@ -32,7 +33,7 @@ const d = p.data;
   </section>
 
   {d.flow.length > 0 && (
-    <section class="fold-auto theme-mallige">
+    <section class="fold-auto theme-light">
       <div class="wrap">
         <h2 class="heading">How it's built</h2>
         <ol class="steps">{d.flow.map((s) => <li class="step">{s}</li>)}</ol>
@@ -41,7 +42,7 @@ const d = p.data;
   )}
 
   {d.parts.length > 0 && (
-    <section class="fold-auto theme-white">
+    <section class="fold-auto theme-tint">
       <div class="wrap">
         <h2 class="heading">What's inside</h2>
         <ul class="parts">
@@ -57,7 +58,7 @@ const d = p.data;
   )}
 
   {(d.decisions.length > 0 || d.stack.length > 0) && (
-    <section class="fold-auto theme-arishina">
+    <section class="fold-auto theme-turmeric">
       <div class="wrap">
         {d.decisions.length > 0 && (
           <>

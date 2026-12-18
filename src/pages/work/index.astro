@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Pubs from '../../components/Pubs.astro';
+import { url } from '../../lib';
+import { groups, items, liveStatuses } from '../../data/catalog';
+
+// Resolve catalog items: case-study items take their text from the projects collection.
+const projects = new Map((await getCollection('projects')).map((p) => [p.id, p]));
+const rows = items.map((it) => {
+  const p = it.project ? projects.get(it.project) : undefined;
+  if (it.project && !p) throw new Error(`catalog: unknown project ${it.project}`);
+  const title = p?.data.title ?? it.title!;
+  const line = p?.data.tagline ?? it.line!;
+  const status = p?.data.status ?? it.status!;
+  const figure = p?.data.metrics[0]?.value ?? it.figure ?? '';
+  const org = p?.data.org ?? it.org ?? '';
+  const href = p ? url(`work/${p.id}/`) : it.link;
+  const live = liveStatuses.includes(status);
+  const search = [title, line, status, org, figure].join(' ').toLowerCase();
+  return { group: it.group, title, line, status, figure, org, href, external: !p && !!it.link, live, search };
+});
+const total = rows.length;
+---
+<Base title="All work | Suhas Bhandari" description="Every project from Suhas Bhandari's resume, grouped by use case: AI and automation, reader data products, subscriptions, analytics, reader experience and learning products.">
+  <section class="fold-auto theme-dark">
+    <div class="wrap">
+      <a class="back" href={url()}>Back to home</a>
+      <h1 class="title">All work</h1>
+      <p class="lead">Everything from my resume in one place: {total} pieces of work, grouped by what they do. Pick a group to jump to it, or narrow the list.</p>
+      <div class="actions">
+        <a class="button" href={url('suhas-bhandari-ai-builder-pm.pdf')} download><Icon name="download" />Download resume (PDF)</a>
+        <a class="button-quiet" href={url('resume.md')}><Icon name="doc" />Resume for AI agents (.md)</a>
+      </div>
+      <div class="finder">
+        <label class="finder-label" for="q">Search</label>
+        <input class="finder-input" id="q" type="search" placeholder="Try SEO, LLM, Kannada, subscriptions" autocomplete="off" />
+        <div class="seg" role="group" aria-label="Show">
+          <button class="seg-button" type="button" data-show="all" aria-pressed="true">All</button>
+          <button class="seg-button" type="button" data-show="live" aria-pressed="false">Live</button>
+          <button class="seg-button" type="button" data-show="not-live" aria-pressed="false">Pilots and plans</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chips" aria-label="Jump to a group">
+    <div class="wrap chips-inner">
+      {groups.map((g) => (
+        <a class="chip" href={`#${g.id}`} data-chip={g.id}>{g.label} <span class="chip-count" data-count={g.id}>{rows.filter((r) => r.group === g.id).length}</span></a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="fold-auto theme-light">
+    <div class="wrap">
+      <p class="finder-empty" id="empty" hidden>No work matches that. <button class="finder-clear" type="button" id="clear">Show all {total}</button></p>
+      {groups.map((g) => (
+        <section class="group" id={g.id} data-group={g.id}>
+          <h2 class="group-title">{g.label}</h2>
+          <p class="group-intro">{g.intro}</p>
+          <ul class="items">
+            {rows.filter((r) => r.group === g.id).map((r) => (
+              <li data-item data-live={r.live ? 'live' : 'not-live'} data-search={r.search}>
+                {r.href ? (
+                  <a class="item" href={r.href}>
+                    <span class="item-body">
+                      <span class="item-head"><span class="item-title">{r.title}</span><span class={r.live ? 'item-status-live' : 'item-status'}>{r.status}</span></span>
+                      <span class="item-text">{r.line}</span>
+                      <span class="item-org">{/(Deccan Herald|Prajavani)/.test(r.org) ? <Pubs org={r.org} /> : r.org}</span>
+                    </span>
+                    {r.figure && <span class="item-figure">{r.figure}</span>}
+                    <span class="cta-icon" aria-hidden="true"><Icon name={r.external ? 'external' : 'open'} /></span>
+                  </a>
+                ) : (
+                  <div class="item">
+                    <span class="item-body">
+                      <span class="item-head"><span class="item-title">{r.title}</span><span class={r.live ? 'item-status-live' : 'item-status'}>{r.status}</span></span>
+                      <span class="item-text">{r.line}</span>
+                      <span class="item-org">{/(Deccan Herald|Prajavani)/.test(r.org) ? <Pubs org={r.org} /> : r.org}</span>
+                    </span>
+                    {r.figure && <span class="item-figure">{r.figure}</span>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    // Filter by text and status, hide empty groups, keep chip counts true, and mark the chip for the group on screen.
+    const q = document.getElementById('q') as HTMLInputElement;
+    const segs = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    const itemsEls = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+    const groupEls = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+    const chips = [...document.querySelectorAll<HTMLElement>('[data-chip]')];
+    const empty = document.getElementById('empty')!;
+    let show = 'all';
+
+    const apply = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      for (const el of itemsEls) {
+        const okShow = show === 'all' || el.dataset.live === show;
+        const okText = words.every((w) => el.dataset.search!.includes(w));
+        el.hidden = !(okShow && okText);
+      }
+      let shown = 0;
+      for (const g of groupEls) {
+        const n = g.querySelectorAll('[data-item]:not([hidden])').length;
+        shown += n;
+        g.hidden = n === 0;
+        const chip = chips.find((c) => c.dataset.chip === g.dataset.group)!;
+        chip.querySelector('[data-count]')!.textContent = String(n);
+        chip.hidden = n === 0;
+      }
+      empty.hidden = shown > 0;
+    };
+    q.addEventListener('input', apply);
+    for (const b of segs) b.addEventListener('click', () => {
+      show = b.dataset.show!;
+      segs.forEach((s) => s.setAttribute('aria-pressed', String(s === b)));
+      apply();
+    });
+    document.getElementById('clear')!.addEventListener('click', () => {
+      q.value = '';
+      segs[0].click();
+    });
+
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const id = (e.target as HTMLElement).dataset.group;
+        for (const c of chips) {
+          if (c.dataset.chip === id) { c.setAttribute('aria-current', 'true'); c.parentElement!.scrollTo({ left: c.offsetLeft - 16, behavior: 'smooth' }); }
+          else c.removeAttribute('aria-current');
+        }
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    groupEls.forEach((g) => seen.observe(g));
+  </script>
+</Base>

@@ -2,6 +2,9 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url, byOrder } from '../lib';
+import { jobs, degrees } from '../data/career';
+import Icon from '../components/Icon.astro';
+import Pubs from '../components/Pubs.astro';
 
 const all = (await getCollection('projects')).sort(byOrder);
 const group = (g: string) => all.filter((p) => p.data.group === g);
@@ -17,8 +20,6 @@ const pipes = [
   { id: 'calendar', name: 'Kannada calendar', steps: ['Bureau form', 'LLM import', 'Router'], out: '0 → 368', outLabel: 'weekly search clicks' },
 ];
 
-// Colour key per flagship system, carried from the hero into the Systems section.
-const key: Record<string, string> = { 'also-read': 'var(--kumkuma)', 'cms-tools': 'var(--plum)', calendar: 'var(--ele)' };
 
 const principles = [
   { title: 'AI agents do the typing', text: 'I build with Claude Code, Codex and OpenCode in multi-agent setups: planner, researcher and implementer agents, routine work sent to cheaper models, and one rule set shared across five agent tools.' },
@@ -31,16 +32,16 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
 ---
 <Base
   title="Suhas Bhandari | AI Builder PM"
-  description="Product manager who builds and runs AI systems used daily at Deccan Herald and Prajavani: an AI recommender, CMS AI tools and an LLM-assisted Kannada calendar."
+  description="Product manager who builds and runs AI systems used daily at Deccan Herald and Prajavani: an AI recommender, CMS AI tools and an LLM-assisted Kannada calendar. Full resume as Markdown at resume.md."
 >
-  <section class="fold theme-ele" id="home" data-section="home">
+  <section class="fold theme-dark" id="home" data-section="home">
     <div class="wrap">
-      <p class="kicker short-hide">Product Manager, Deccan Herald and Prajavani</p>
+      <p class="kicker short-hide">Product Manager at <Pubs org="Deccan Herald and Prajavani" /></p>
       <h1 class="title">I build the AI systems two Karnataka newsrooms use every day.</h1>
       <ul class="pipes" aria-label="Three systems and their results">
         {pipes.map((p, i) => (
           <li class="pipe">
-            <a class="pipe-name" href={url(`work/${p.id}/`)}>{p.name}</a>
+            <span class="pipe-name">{p.name}</span>
             <ol class="pipe-steps" style={`--delay:${0.15 + i * 0.25}s`}>
               {p.steps.map((s) => <li class="pipe-step">{s}</li>)}
             </ol>
@@ -56,7 +57,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     </div>
   </section>
 
-  <section class="fold theme-mallige" id="systems" data-section="systems">
+  <section class="fold theme-light" id="systems" data-section="systems">
     <div class="wrap">
       <h2 class="heading">Three AI systems, most complex first</h2>
       <p class="lead short-hide">Ranked by how hard they were to build. All three are in daily use.</p>
@@ -65,7 +66,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
           const m = p.data.metrics[0];
           return (
             <li>
-              <a class="band" href={url(`work/${p.id}/`)} style={`--key:${key[p.id]}`}>
+              <a class="band" href={url(`work/${p.id}/`)}>
                 <span class="band-key" aria-hidden="true" />
                 <div class="band-figure"><span class="band-figure-value">{m.value}</span><span class="band-figure-label">{m.label}</span></div>
                 <div>
@@ -73,13 +74,15 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
                   <p class="band-text">{p.data.tagline}</p>
                 </div>
                 <div class="band-meta">
-                  <span>{p.data.role}</span>
-                  <span>
+                  <Pubs org={p.data.org} />
+                  <span class="band-role">{p.data.role}</span>
+                  <span class="band-complexity">
                     Build complexity
                     <span class="meter" role="img" aria-label={`${p.data.complexity} of 5`}>
                       {meter(p.data.complexity).map((on) => <span class={on ? 'meter-bar-on' : 'meter-bar'} />)}
                     </span>
                   </span>
+                  <span class="cta">Read case study</span>
                 </div>
               </a>
             </li>
@@ -89,7 +92,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     </div>
   </section>
 
-  <section class="fold theme-arishina" id="how" data-section="how">
+  <section class="fold theme-turmeric" id="how" data-section="how">
     <div class="wrap">
       <h2 class="heading">How I build</h2>
       <p class="lead short-hide">The habits that make AI tools dependable enough for a newsroom to use every day.</p>
@@ -104,7 +107,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     </div>
   </section>
 
-  <section class="fold theme-white" id="built" data-section="built">
+  <section class="fold theme-light" id="built" data-section="built">
     <div class="wrap">
       <h2 class="heading">Also built hands-on</h2>
       <p class="lead">Pipelines, products and dashboards, each with a result where one is measured.</p>
@@ -115,14 +118,16 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
               <span class="board-name">{p.data.title}</span>
               <span class="board-text">{p.data.tagline}</span>
               <span class="board-value">{p.data.metrics[0]?.value ?? ''}</span>
+              <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
             </a>
           </li>
         ))}
       </ul>
+      <div class="board-after short-hide"><a class="button-quiet" href={url('work/')}>See all my work, by use case</a></div>
     </div>
   </section>
 
-  <section class="fold theme-kumkuma" id="led" data-section="led">
+  <section class="fold theme-dark" id="led" data-section="led">
     <div class="wrap">
       <h2 class="heading">Launches I led</h2>
       <p class="lead">Team products where I owned the plan, the design direction and the release.</p>
@@ -131,14 +136,15 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
           <a class="result" href={url(`work/${p.id}/`)}>
             {p.data.metrics[0] && <span class="result-figure">{p.data.metrics[0].value}</span>}
             <span class="result-label">{p.data.title}</span>
-            <p class="result-text">{p.data.metrics[0] ? `${p.data.metrics[0].label}. ` : ''}{p.data.tagline}</p>
+            <p class="result-text">{p.data.metrics[0] ? `${p.data.metrics[0].label[0].toUpperCase()}${p.data.metrics[0].label.slice(1)}. ` : ''}{p.data.tagline}</p>
+            <span class="cta">Read case study</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="fold theme-plum" id="pilots" data-section="pilots">
+  <section class="fold theme-tint" id="pilots" data-section="pilots">
     <div class="wrap">
       <h2 class="heading">Pilots, not live yet</h2>
       <p class="lead">Built and in testing with editorial. None of these are presented as shipped.</p>
@@ -149,6 +155,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
               <span class="board-name">{p.data.title}</span>
               <span class="board-text">{p.data.tagline}</span>
               <span class="board-status">{p.data.status}</span>
+              <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
             </a>
           </li>
         ))}
@@ -156,7 +163,49 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     </div>
   </section>
 
-  <section class="fold theme-ink" id="contact" data-section="contact">
+  <section class="fold theme-light" id="career" data-section="career">
+    <div class="wrap">
+      <h2 class="heading">Career</h2>
+      <p class="lead short-hide">9 years building consumer products, 6 of them as a product manager.</p>
+      <ul class="timeline" aria-label="Experience">
+        {jobs.map((j) => (
+          <li class="entry">
+            <div class="entry-logos">
+              {j.logos.map((l, i) => <span class={`${l.dark ? 'logo-tile-dark' : 'logo-tile'}${i > 0 ? ' logo-extra' : ''}`}><img class="logo" src={url(l.src)} alt={l.alt} loading="lazy" /></span>)}
+            </div>
+            <div>
+              <p class="entry-caption">{j.caption}</p>
+              <h3 class="entry-title">{j.title}</h3>
+              <p class="entry-org">{j.org}, {j.place}. {j.dates}</p>
+              <p class="entry-note">{j.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fold theme-tint" id="education" data-section="education">
+    <div class="wrap">
+      <h2 class="heading">Education</h2>
+      <p class="lead">A science grounding first: biotechnology in Bengaluru, then microbiology in Germany.</p>
+      <ul class="timeline" aria-label="Education">
+        {degrees.map((d) => (
+          <li class="entry">
+            <div class="entry-logos">
+              {d.logos.map((l) => <span class="logo-tile"><img class="logo" src={url(l.src)} alt={l.alt} loading="lazy" /></span>)}
+            </div>
+            <div>
+              <h3 class="entry-caption">{d.title}</h3>
+              <p class="entry-org">{d.org}, {d.place}. {d.dates}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fold theme-dark" id="contact" data-section="contact">
     <div class="wrap">
       <h2 class="title">Hiring an AI Builder PM? Let's talk.</h2>
       <div class="actions">
@@ -164,7 +213,11 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
         <a class="button-quiet" href="https://www.linkedin.com/in/suhas-v-bhandari/">LinkedIn</a>
         <a class="button-quiet" href="https://github.com/suhasbhandari-PM">GitHub</a>
       </div>
-      <p class="contact-note">Based in Bengaluru. Results come from GA4, Search Console and internal trackers, as recorded in my resume.</p>
+      <div class="actions board-after">
+        <a class="button-quiet" href={url('suhas-bhandari-ai-builder-pm.pdf')} download><Icon name="download" />Download resume (PDF)</a>
+        <a class="button-quiet" href={url('resume.md')}><Icon name="doc" />Resume for AI agents (.md)</a>
+      </div>
+      <p class="contact-note">Based in Bengaluru.</p>
     </div>
   </section>
 </Base>

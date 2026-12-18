@@ -89,7 +89,7 @@ cms-tools:
 
 calendar:
   title: Kannada calendar and Panchanga
-  tagline: "Bureau-run Kannada calendar: LLM import, Apps Script routing, checked Panchanga data."
+  tagline: "Run by district bureaus: LLM import, Apps Script routing, checked Panchanga data."
   group: flagship
   order: 3
   complexity: 4

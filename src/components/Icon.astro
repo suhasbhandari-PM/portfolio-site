@@ -1,6 +1,6 @@
 ---
 // Section icons for the navs: simple 24px line drawings, coloured by currentColor.
-interface Props { name: 'home' | 'systems' | 'how' | 'built' | 'led' | 'pilots' | 'contact' | 'work' }
+interface Props { name: 'home' | 'systems' | 'how' | 'built' | 'led' | 'pilots' | 'contact' | 'work' | 'career' | 'education' | 'menu' | 'close' | 'open' | 'external' | 'all' | 'download' | 'doc' }
 const { name } = Astro.props;
 const paths: Record<Props['name'], string> = {
   // three nodes joined by a line: a pipeline
@@ -19,6 +19,24 @@ const paths: Record<Props['name'], string> = {
   contact: 'M3 6h18v12H3zM3 6l9 7 9-7',
   // briefcase, for the combined work tab
   work: 'M3 8h18v11H3zM9 8V5h6v3M3 13h18',
+  // rising line, for career
+  career: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  // mortarboard, for education
+  education: 'M2 9l10-5 10 5-10 5L2 9ZM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6',
+  // three lines
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  // cross
+  close: 'M6 6l12 12M18 6 6 18',
+  // chevron, for the round open button on list rows
+  open: 'M10 6l6 6-6 6',
+  // arrow out of a box, for links that leave the site
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
+  // tray with a down arrow
+  download: 'M12 4v11M7 10l5 5 5-5M4 19h16',
+  // page with lines, for the Markdown resume
+  doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  // grid of four, for the All work page
+  all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 };
 ---
 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"

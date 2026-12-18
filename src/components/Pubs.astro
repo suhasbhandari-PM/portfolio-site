@@ -1,0 +1,20 @@
+---
+// Publication badges: the real Deccan Herald and Prajavani logos on a white tile, underlined in each paper's brand
+// colour (values from Experiments/CMS Widgets/brand/BRAND.md). Shown wherever a piece of work belongs to one or both.
+import { url } from '../lib';
+
+interface Props { org: string }
+const { org } = Astro.props;
+const all = [
+  { id: 'dh', name: 'Deccan Herald', logo: 'logos/dh.svg', colour: 'var(--dh-teal)' },
+  { id: 'pv', name: 'Prajavani', logo: 'logos/pv.svg', colour: 'var(--pv-red)' },
+];
+const pubs = all.filter((p) => org.includes(p.name));
+---
+{pubs.length > 0 && (
+  <span class="pubs">
+    {pubs.map((p) => (
+      <span class="pub" style={`--pub:${p.colour}`}><img class="pub-logo" src={url(p.logo)} alt={p.name} /></span>
+    ))}
+  </span>
+)}
