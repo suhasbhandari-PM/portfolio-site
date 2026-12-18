@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url, byOrder } from '../lib';
+
+const all = (await getCollection('projects')).sort(byOrder);
+const group = (g: string) => all.filter((p) => p.data.group === g);
+const systems = group('flagship');
+const built = group('built');
+const led = group('led');
+const pilots = group('pilot');
+
+// Hero: each flagship system drawn as its pipeline, ending in its result. Facts from projects.yaml / the master.
+const pipes = [
+  { id: 'also-read', name: 'Also Read', steps: ['Story archive', 'Embeddings', 'LLM grader'], out: '~500', outLabel: 'articles a day' },
+  { id: 'cms-tools', name: 'CMS AI tools', steps: ['Article', 'Prompt sheet', 'LLM proxy'], out: '30% → 95%', outLabel: 'articles with SEO' },
+  { id: 'calendar', name: 'Kannada calendar', steps: ['Bureau form', 'LLM import', 'Router'], out: '0 → 368', outLabel: 'weekly search clicks' },
+];
+
+// Colour key per flagship system, carried from the hero into the Systems section.
+const key: Record<string, string> = { 'also-read': 'var(--kumkuma)', 'cms-tools': 'var(--plum)', calendar: 'var(--ele)' };
+
+const principles = [
+  { title: 'AI agents do the typing', text: 'I build with Claude Code, Codex and OpenCode in multi-agent setups: planner, researcher and implementer agents, routine work sent to cheaper models, and one rule set shared across five agent tools.' },
+  { title: 'Evaluations pick the model', text: 'Blinded grading, recall audits, kappa and AUC decide what ships. Prajavani changed embedding models only after separation rose from 0.61 to 0.88.' },
+  { title: 'Every call has a known cost', text: 'LLM grading costs about $0.0025 a story. The recommender replaced a $300-a-month add-on and runs on a few dollars a month.' },
+  { title: 'Failure is planned for', text: 'Fallbacks when a model call fails, rollouts by user role, blue-green cutovers, and builds that publish only when the data changed.' },
+];
+
+const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
+---
+<Base
+  title="Suhas Bhandari | AI Builder PM"
+  description="Product manager who builds and runs AI systems used daily at Deccan Herald and Prajavani: an AI recommender, CMS AI tools and an LLM-assisted Kannada calendar."
+>
+  <section class="fold theme-ele" id="home" data-section="home">
+    <div class="wrap">
+      <p class="kicker short-hide">Product Manager, Deccan Herald and Prajavani</p>
+      <h1 class="title">I build the AI systems two Karnataka newsrooms use every day.</h1>
+      <ul class="pipes" aria-label="Three systems and their results">
+        {pipes.map((p, i) => (
+          <li class="pipe">
+            <a class="pipe-name" href={url(`work/${p.id}/`)}>{p.name}</a>
+            <ol class="pipe-steps" style={`--delay:${0.15 + i * 0.25}s`}>
+              {p.steps.map((s) => <li class="pipe-step">{s}</li>)}
+            </ol>
+            <div class="pipe-out">{p.out}<span class="pipe-out-label">{p.outLabel}</span></div>
+          </li>
+        ))}
+      </ul>
+      <p class="footnote">I also lead launches with an 8-person team: subscription revenue is up <span class="footnote-figure">2.35×</span>.</p>
+      <div class="actions">
+        <a class="button" href="#systems">See how they're built</a>
+        <a class="button-quiet short-hide" href="mailto:suhas.bhandari@gmail.com">Email me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fold theme-mallige" id="systems" data-section="systems">
+    <div class="wrap">
+      <h2 class="heading">Three AI systems, most complex first</h2>
+      <p class="lead short-hide">Ranked by how hard they were to build. All three are in daily use.</p>
+      <ul class="bands">
+        {systems.map((p) => {
+          const m = p.data.metrics[0];
+          return (
+            <li>
+              <a class="band" href={url(`work/${p.id}/`)} style={`--key:${key[p.id]}`}>
+                <span class="band-key" aria-hidden="true" />
+                <div class="band-figure"><span class="band-figure-value">{m.value}</span><span class="band-figure-label">{m.label}</span></div>
+                <div>
+                  <h3 class="band-title">{p.data.title}</h3>
+                  <p class="band-text">{p.data.tagline}</p>
+                </div>
+                <div class="band-meta">
+                  <span>{p.data.role}</span>
+                  <span>
+                    Build complexity
+                    <span class="meter" role="img" aria-label={`${p.data.complexity} of 5`}>
+                      {meter(p.data.complexity).map((on) => <span class={on ? 'meter-bar-on' : 'meter-bar'} />)}
+                    </span>
+                  </span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fold theme-arishina" id="how" data-section="how">
+    <div class="wrap">
+      <h2 class="heading">How I build</h2>
+      <p class="lead short-hide">The habits that make AI tools dependable enough for a newsroom to use every day.</p>
+      <div class="principles">
+        {principles.map((x) => (
+          <div class="principle">
+            <h3 class="principle-title">{x.title}</h3>
+            <p class="principle-text">{x.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="fold theme-white" id="built" data-section="built">
+    <div class="wrap">
+      <h2 class="heading">Also built hands-on</h2>
+      <p class="lead">Pipelines, products and dashboards, each with a result where one is measured.</p>
+      <ul class="board">
+        {built.map((p) => (
+          <li>
+            <a class="board-row" href={url(`work/${p.id}/`)}>
+              <span class="board-name">{p.data.title}</span>
+              <span class="board-text">{p.data.tagline}</span>
+              <span class="board-value">{p.data.metrics[0]?.value ?? ''}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fold theme-kumkuma" id="led" data-section="led">
+    <div class="wrap">
+      <h2 class="heading">Launches I led</h2>
+      <p class="lead">Team products where I owned the plan, the design direction and the release.</p>
+      <div class="results">
+        {led.map((p) => (
+          <a class="result" href={url(`work/${p.id}/`)}>
+            {p.data.metrics[0] && <span class="result-figure">{p.data.metrics[0].value}</span>}
+            <span class="result-label">{p.data.title}</span>
+            <p class="result-text">{p.data.metrics[0] ? `${p.data.metrics[0].label}. ` : ''}{p.data.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="fold theme-plum" id="pilots" data-section="pilots">
+    <div class="wrap">
+      <h2 class="heading">Pilots, not live yet</h2>
+      <p class="lead">Built and in testing with editorial. None of these are presented as shipped.</p>
+      <ul class="board">
+        {pilots.map((p) => (
+          <li>
+            <a class="board-row" href={url(`work/${p.id}/`)}>
+              <span class="board-name">{p.data.title}</span>
+              <span class="board-text">{p.data.tagline}</span>
+              <span class="board-status">{p.data.status}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="fold theme-ink" id="contact" data-section="contact">
+    <div class="wrap">
+      <h2 class="title">Hiring an AI Builder PM? Let's talk.</h2>
+      <div class="actions">
+        <a class="button" href="mailto:suhas.bhandari@gmail.com">Email me</a>
+        <a class="button-quiet" href="https://www.linkedin.com/in/suhas-v-bhandari/">LinkedIn</a>
+        <a class="button-quiet" href="https://github.com/suhasbhandari-PM">GitHub</a>
+      </div>
+      <p class="contact-note">Based in Bengaluru. Results come from GA4, Search Console and internal trackers, as recorded in my resume.</p>
+    </div>
+  </section>
+</Base>

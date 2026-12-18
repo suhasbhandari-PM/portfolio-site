@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const d = p.data;
+---
+<Base title={`${d.title} | Suhas Bhandari`} description={d.summary}>
+  <section class="fold-auto theme-ele">
+    <div class="wrap">
+      <a class="back" href={url('#systems')}>Back to all work</a>
+      <h1 class="title">{d.title}</h1>
+      <p class="facts"><span>{d.status}</span><span>{d.role}</span><span>{d.org}</span><span>Build complexity {d.complexity} of 5</span></p>
+      {d.metrics.length > 0 && (
+        <ul class="figures" aria-label="Results">
+          {d.metrics.map((m) => <li class="figure"><span class="figure-value">{m.value}</span><span class="figure-label">{m.label}</span></li>)}
+        </ul>
+      )}
+      <p class="lead">{d.summary}</p>
+      {d.links.length > 0 && (
+        <div class="actions">
+          {d.links.map((l, i) => <a class={i === 0 ? 'button' : 'button-quiet'} href={l.url}>{l.label}</a>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {d.flow.length > 0 && (
+    <section class="fold-auto theme-mallige">
+      <div class="wrap">
+        <h2 class="heading">How it's built</h2>
+        <ol class="steps">{d.flow.map((s) => <li class="step">{s}</li>)}</ol>
+      </div>
+    </section>
+  )}
+
+  {d.parts.length > 0 && (
+    <section class="fold-auto theme-white">
+      <div class="wrap">
+        <h2 class="heading">What's inside</h2>
+        <ul class="parts">
+          {d.parts.map((x) => (
+            <li class="part">
+              <h3 class="part-name">{x.name}{x.status && <span class="part-flag">{x.status}</span>}</h3>
+              <p class="part-text">{x.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {(d.decisions.length > 0 || d.stack.length > 0) && (
+    <section class="fold-auto theme-arishina">
+      <div class="wrap">
+        {d.decisions.length > 0 && (
+          <>
+            <h2 class="heading">Trade-offs I made</h2>
+            <ul class="decisions">{d.decisions.map((x) => <li class="decision">{x}</li>)}</ul>
+          </>
+        )}
+        {d.stack.length > 0 && <p class="stack">Built with {d.stack.join(', ')}.</p>}
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,306 @@
+# Single data file for the site. Every fact here must trace to the master resume's Project Library:
+#   Port/tools/job-search-pipeline/resume/pm-cv-master.md
+# Public-site rules (Port/portfolio/PLAN.md section 5): revenue as percentages or multiples only, never rupees;
+# no internal machine addresses, editor names, unpublished stories or keys; work that is not live is labelled.
+
+also-read:
+  title: Also Read newsroom AI platform
+  tagline: "Embedding search, LLM grading and offline evals behind a recommender editors use daily."
+  group: flagship
+  order: 1
+  complexity: 5
+  role: Built hands-on
+  status: In daily use
+  org: Deccan Herald and Prajavani
+  summary: >-
+    An editor-facing related-story recommender, built instead of buying the CMS vendor's paid add-on, that grew into
+    a newsroom AI platform: embedding search over the story archive, LLM grading of suggestions, offline evaluations,
+    a data API and realtime traffic boards, all run as supervised services on an in-house machine.
+  metrics:
+    - { value: "~500", label: "articles a day get recommendations from it" }
+    - { value: "93.7%", label: "of AI 'strong' picks judged good by editors, vs 77% overall (500 picks)" }
+    - { value: "0.61 → 0.88", label: "good-vs-bad separation (AUC) after switching Prajavani's embedding model" }
+    - { value: "~$0.0025", label: "LLM grading cost per story" }
+  flow:
+    - CMS story archive, rolling 90 days
+    - "Staged refresh: pull, merge, prune, embed, validate, back up, promote"
+    - Separate embedding index per publication
+    - Reranker picks the top 30
+    - LLM grader serves up to 5 (Prajavani)
+    - Editor picks inside the CMS extension
+  parts:
+    - { name: Recommender, detail: "Embedding search over about 18,000 DH and 57,000 PV active stories; new stories matched on the fly; blue-green cutover with rollback." }
+    - { name: LLM grader, detail: "Gemini 2.5 Flash grades 30 candidates in one call and labels picks strong or related only; falls back to plain ranking if the call fails." }
+    - { name: Offline evaluations, detail: "Blinded suitability grading, recall audits that separate retrieval misses from ranking misses, and grader model comparisons on precision, kappa, cost and latency." }
+    - { name: Data API, detail: "Token-protected API serving per-story data, embeddings, similar stories and daily traffic to other office tools." }
+    - { name: Realtime boards, detail: "GA4 boards refreshed every 5 minutes, with trending topics grouped by embedding similarity; used by the editorial team daily." }
+    - { name: Operations, detail: "Supervisor process, status dashboard, email alerts when a service goes down, and a daily usage email." }
+    - { name: Data chat, detail: "Editors ask a question and get a chart, with every number checked against the query result. Grew out of an archive Q&A tool.", status: Pilot }
+  decisions:
+    - "Build vs buy: the vendor add-on was quoted at about $300 a month; the in-house version runs on a few dollars a month in API fees."
+    - "Different embedding models for English and Kannada, chosen by offline evaluation rather than by default."
+    - "The grader favours coverage over strictness, because the editor, not the model, is the final filter."
+    - "Any grading failure falls back to plain ranking and is not cached, so editors are never left with an empty list."
+    - "Separate API keys per publication, so one publication's spend never lands on the other's budget."
+  stack: [Python, OpenAI embeddings, Qwen3 embeddings, Gemini 2.5 Flash, OpenRouter, SQLite, GA4 API, Search Console API, Chrome extension]
+  links: []
+  source: "Professional Experience (Also Read, internal data tools); Project Library: AI Also Read Recommendations and Newsroom Data Platform; Data chat"
+
+cms-tools:
+  title: CMS AI tool suite
+  tagline: "Chrome extension, hosted editor and LLM proxy for SEO, infographics and social posts."
+  group: flagship
+  order: 2
+  complexity: 4
+  role: Built hands-on
+  status: In daily use
+  org: Deccan Herald and Prajavani
+  summary: >-
+    A Chrome extension that lives inside the newsroom CMS, backed by a hosted editor, Supabase and an LLM proxy.
+    It writes SEO metadata and infographics with publication-specific prompts, and turns stories into social
+    carousels and reels.
+  metrics:
+    - { value: "30% → 95%", label: "share of articles with SEO metadata" }
+    - { value: "+30%", label: "traffic over 5 months" }
+    - { value: "20 → 3 min", label: "to make a social carousel" }
+  flow:
+    - Editor opens a story in the CMS
+    - Extension reads the article
+    - Prompt for that publication, held in Google Sheets
+    - LLM proxy (Supabase edge function, OpenRouter)
+    - SEO pasted into CMS fields, or an infographic drawn
+    - Carousel editor, Remotion reel, QR hand-off to a phone
+  parts:
+    - { name: SEO generation, detail: "Titles and descriptions from the article text, pasted straight into the CMS fields." }
+    - { name: Infographics, detail: "Detects the story type, picks a template, generates a branded infographic and reuses it by story path." }
+    - { name: Carousel editor, detail: "Hosted editor for reordering and editing slides, with mixed image and video slides." }
+    - { name: Reels, detail: "Carousels converted into animated reels with a Remotion renderer." }
+    - { name: QR hand-off, detail: "Finished sets go to a phone by QR code for posting." }
+    - { name: Also Read picker, detail: "Recommendations from the Also Read platform, picked inside the CMS." }
+  decisions:
+    - "Prompts live in Google Sheets so each publication owns its own rules; generation is blocked when a required prompt is missing."
+    - "One LLM proxy with a per-user model choice, so models can be compared and swapped without shipping a new extension."
+    - "New features roll out by role: a test role first, then the editorial roles."
+    - "Direct Instagram posting was replaced by a QR hand-off to a phone."
+  stack: [JavaScript, Chrome Extensions (MV3), Supabase, Cloudflare Pages, OpenRouter, Google Sheets, Remotion]
+  links:
+    - { label: Demo video, url: "https://drive.google.com/file/d/1hqH_kOB3VAl_WiwJZMfUgaA9-m2KOELI/view?usp=drive_link" }
+  source: "Professional Experience (CMS tooling suite); Project Library: CMS Tools"
+
+calendar:
+  title: Kannada calendar and Panchanga
+  tagline: "Bureau-run Kannada calendar: LLM import, Apps Script routing, checked Panchanga data."
+  group: flagship
+  order: 3
+  complexity: 4
+  role: Designed and built alone
+  status: Live
+  org: Prajavani
+  summary: >-
+    A Kannada calendar with a daily Panchanga for 31 districts, festival pages and local utility notices, run by
+    district bureaus with no tech help. Most of the work is in the data: bureau entries, an LLM import for printed
+    lists, and Panchanga values checked against computed sun times.
+  metrics:
+    - { value: "1,948", label: "bureau events live across 31 districts" }
+    - { value: "0 → 368", label: "weekly Google Search clicks in five weeks" }
+    - { value: "Every 4 h", label: "tested rebuild, published only when data changes" }
+  flow:
+    - Bureau Google Form, or a pasted printed list
+    - LLM paste-import (Gemini 2.5 Flash) into a review queue
+    - Apps Script router files rows into 31 district tabs, with an edit audit
+    - GitHub Actions build runs the tests
+    - Cloudflare Pages, loaded into the CMS page
+  parts:
+    - { name: Calendar app, detail: "Day, week and month views, add to calendar, share and offline use." }
+    - { name: Panchanga data, detail: "2026 from the print calendar's PDF text layer and 2027 from the Word source, checked against computed sunrise and sunset; unreadable values are left out, not guessed." }
+    - { name: Bureau events and notices, detail: "Forms, routing, a daily report email and an LLM import for pasted lists." }
+    - { name: Festival and search pages, detail: "Festival write-ups and indexable pages listed in the sitemap." }
+  decisions:
+    - "Publish only when the data has changed, so a 4-hourly schedule costs almost nothing."
+    - "Read the PDF text layer instead of running OCR on images; the earlier OCR pipeline was retired."
+    - "A CMS loader page picks up each release, so nobody has to re-paste code into the CMS."
+  stack: [JavaScript, Google Apps Script, Google Forms and Sheets, Gemini 2.5 Flash, Python, GitHub Actions, Cloudflare Pages]
+  links:
+    - { label: Live site, url: "https://www.prajavani.net/calendar" }
+  source: "Professional Experience (Kannada calendar); Project Library: Kannada Calendar and Panchanga"
+
+print-to-digital:
+  title: Print-to-digital pipeline
+  tagline: "An LLM layer turns print copy into a wirefeed the CMS ingests on its own."
+  group: built
+  order: 4
+  complexity: 3
+  role: Built hands-on
+  status: In daily use
+  org: Deccan Herald and Prajavani
+  summary: >-
+    Middleware that takes print ePaper content, uses an LLM layer for SEO and section assignment, and produces a
+    wirefeed the CMS ingests on its own.
+  metrics:
+    - { value: "~70%", label: "of the digital desk's time was spent on this conversion; now automated" }
+  flow: [Print ePaper content, LLM layer for SEO and sections, Structured wirefeed, CMS ingests automatically]
+  decisions:
+    - "Eight versions, adding retries, error handling, headless and headful modes, and usage and cost tracking."
+  stack: [Python, LLM prompting, CMS wirefeed]
+  source: "Professional Experience (middleware pipeline); Project Library: Middleware"
+
+namma-krishi:
+  title: Namma Krishi Prices
+  tagline: "Daily scraper and bilingual price site for 147 commodities in 177 markets."
+  group: built
+  order: 5
+  complexity: 3
+  role: Built hands-on, led an APM and a designer
+  status: Live
+  org: Prajavani
+  summary: >-
+    A daily Karnataka commodity price dashboard in Kannada and English, refreshed automatically from official
+    market sources, with shareable price cards and embeds for news stories.
+  metrics:
+    - { value: "147 × 177", label: "commodities across markets, refreshed daily" }
+    - { value: "2 → 1,597", label: "weekly Google Search clicks, first week to week of 7 Dec 2026" }
+    - { value: "~2,000-2,500", label: "weekly users" }
+  flow: [Daily scraper of official market sources, Prebuilt data files, Static site on Cloudflare Pages, Embeds in CMS stories]
+  stack: [Python, JavaScript, Cloudflare Pages]
+  links:
+    - { label: Live site, url: "https://www.prajavani.net/agriculture/dharane" }
+  source: "Professional Experience (Namma Krishi Prices); Project Library: Namma Krishi Prices"
+
+elections:
+  title: Election widgets
+  tagline: "D3 maps and live tallies for six state elections, via a secure Apps Script layer."
+  group: built
+  order: 6
+  complexity: 3
+  role: Built hands-on
+  status: Live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    Three embeddable widgets (constituency map, seat tally, key battles) for Bihar and five 2026 state elections,
+    configured by CMS teams through URL parameters with no code changes.
+  metrics:
+    - { value: "200K", label: "users during live coverage" }
+  flow: [Private Google Sheet, Apps Script as a secure data layer, "Live and static data split, separate caching", D3 widgets embedded in the CMS]
+  decisions:
+    - "Apps Script serves the private sheet, so credentials never reach the browser."
+    - "Stable data is cached hard; live tabs use a short cache time."
+  stack: [JavaScript, D3, GeoJSON, Google Apps Script, Google Sheets]
+  links:
+    - { label: Live demo, url: "https://dh-sandbox-web.quintype.io/assam-elections-2026-lp" }
+  source: "Professional Experience (election platform); Project Library: Election Map Platform"
+
+editorial-insights:
+  title: Editorial analytics dashboard
+  tagline: "Hourly GA4 and CMS views with story lifecycle classes."
+  group: built
+  order: 7
+  complexity: 2
+  role: Built hands-on
+  status: Live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    GA4 and CMS data blended into hourly views by traffic source, with reader affinity by section, author and tag,
+    and story lifecycle classes (spike-and-die, slow burn, evergreen).
+  stack: [Google Apps Script, GA4 API, Search Console API]
+  links:
+    - { label: Live demo, url: "https://suhasbhandari-pm.github.io/Editorial-Insights-Public/" }
+  source: "Professional Experience (editorial analytics dashboard); Project Library: Editorial Analytics"
+
+reconciliation:
+  title: Payments reconciliation dashboard
+  tagline: "Cross-matches Razorpay and AccessType payment records."
+  group: built
+  order: 8
+  complexity: 2
+  role: Built hands-on
+  status: Live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    Syncs and cross-matches Razorpay and AccessType records, classifying each as matched, mismatch or one-sided,
+    with renewal-aware search and plan and price summaries.
+  stack: [JavaScript, Razorpay API, AccessType API]
+  links:
+    - { label: Live demo, url: "https://suhasbhandari-pm.github.io/Razorpay-AT-Public/" }
+  source: "Professional Experience (Razorpay + AccessType); Project Library: Payments and Reconciliation"
+
+subscriptions:
+  title: ePaper revamp and premium subscriptions
+  tagline: "Mobile-first ePaper with freemium and OTP login, then premium for both brands."
+  group: led
+  order: 9
+  complexity: 3
+  role: Led a team of developers, QA and design
+  status: Live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    Rebuilt a 15-year-old desktop-first ePaper product as mobile-first with free front-page access, OTP login and one
+    payment gateway, then designed and launched premium subscriptions for both publications.
+  metrics:
+    - { value: "~2.35×", label: "subscription revenue vs the pre-revamp level" }
+    - { value: "+39%", label: "ePaper revenue in the first 3 months, +44% over 6" }
+    - { value: "37 → 88", label: "DH yearly sign-ups a month, prices unchanged" }
+  stack: []
+  source: "Professional Experience (ePaper revamp, premium subscriptions)"
+
+microsites:
+  title: Sponsored event microsites
+  tagline: "Festival and event sites that need only editorial updates after launch."
+  group: led
+  order: 10
+  complexity: 2
+  role: Ideated, built and managed
+  status: Live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    A program of sponsored festival and event sites (Mysuru Dasara, Deepawali, Ugadi, a wedding hub), built so that
+    after launch only editorial content needs updating.
+  stack: [JavaScript, HTML/CSS]
+  source: "Professional Experience (sponsored microsites); Project Library: Sponsored Event Microsites"
+
+discover:
+  title: Google Discover predictions
+  tagline: "A calibrated model scores every story before publishing. Shadow mode."
+  group: pilot
+  order: 11
+  complexity: 4
+  role: Built hands-on
+  status: Pilot
+  org: Prajavani
+  summary: >-
+    Scores every story before publishing for its chance of 1,500+ Discover clicks in 8 days, from pre-publish signals
+    only. Running in shadow mode; editors do not see scores yet.
+  metrics:
+    - { value: "82%", label: "of web stories rated 'high' reached the bar in an 11-week walk-forward backtest" }
+  stack: [Python, LightGBM, Also Read data API]
+  source: "Project Library, Not live yet: Google Discover Predictions"
+
+dharane:
+  title: Dharane content and social engine
+  tagline: "Rule-based Kannada crop-price stories and social cards. POC with editorial."
+  group: pilot
+  order: 12
+  complexity: 3
+  role: Built hands-on
+  status: Pilot
+  org: Prajavani
+  summary: >-
+    Rule-based Kannada crop-price roundups and sharp-move drafts from the Namma Krishi feed, with data safeguards,
+    an editor desk, and social price cards and videos. Drafts reach the CMS through the extension; nothing is
+    auto-published. In a proof of concept with editorial.
+  stack: [Python, Chrome extension, Remotion]
+  source: "Project Library, Not live yet: Dharane Content and Social Engine"
+
+aqi:
+  title: AQI widgets and article engine
+  tagline: "AQI cards, district pages and article drafts from 42 stations."
+  group: pilot
+  order: 13
+  complexity: 3
+  role: Built hands-on
+  status: Built, not live
+  org: Deccan Herald and Prajavani
+  summary: >-
+    AQI cards and district pages from 42 government stations, with rule-based English and Kannada article drafts
+    for spikes, streaks and records. Built to meet search demand DH already gets impressions for.
+  stack: [Python, JavaScript, OpenAQ]
+  source: "Project Library, Not live yet: AQI Widgets and Article Engine"

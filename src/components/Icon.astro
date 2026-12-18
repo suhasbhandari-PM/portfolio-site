@@ -1,0 +1,25 @@
+---
+// Section icons for the navs: simple 24px line drawings, coloured by currentColor.
+interface Props { name: 'home' | 'systems' | 'how' | 'built' | 'led' | 'pilots' | 'contact' | 'work' }
+const { name } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  // three nodes joined by a line: a pipeline
+  home: 'M3 12h18M5 12a2 2 0 1 0 0 .01M12 12a2 2 0 1 0 0 .01M19 12a2 2 0 1 0 0 .01',
+  // three stacked layers
+  systems: 'M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
+  // wrench
+  how: 'M14.5 4.5a4.5 4.5 0 0 0-5.9 5.9L3.5 15.5a1.8 1.8 0 0 0 2.5 2.5l5.1-5.1a4.5 4.5 0 0 0 5.9-5.9l-2.7 2.7-2.3-.5-.5-2.3 2.7-2.7Z',
+  // four blocks
+  built: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  // flag
+  led: 'M5 21V4m0 0h11l-2 4 2 4H5',
+  // flask
+  pilots: 'M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10',
+  // envelope
+  contact: 'M3 6h18v12H3zM3 6l9 7 9-7',
+  // briefcase, for the combined work tab
+  work: 'M3 8h18v11H3zM9 8V5h6v3M3 13h18',
+};
+---
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

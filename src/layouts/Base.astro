@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Top nav (desktop): one link per home section. Bottom nav (phones): five tabs; "Work" covers built, led and pilots.
+const topNav = [
+  { id: 'systems', label: 'Systems', icon: 'systems' },
+  { id: 'how', label: 'How I build', icon: 'how' },
+  { id: 'built', label: 'Built', icon: 'built' },
+  { id: 'led', label: 'Led', icon: 'led' },
+  { id: 'pilots', label: 'Pilots', icon: 'pilots' },
+  { id: 'contact', label: 'Contact', icon: 'contact' },
+] as const;
+const bottomNav = [
+  { id: 'home', label: 'Home', icon: 'home', also: '' },
+  { id: 'systems', label: 'Systems', icon: 'systems', also: '' },
+  { id: 'how', label: 'How I build', icon: 'how', also: '' },
+  { id: 'built', label: 'Work', icon: 'work', also: 'led pilots' },
+  { id: 'contact', label: 'Contact', icon: 'contact', also: '' },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0d4636" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href={url()}>Suhas Bhandari</a>
+        <nav class="topnav" aria-label="Sections">
+          {topNav.map((n) => (
+            <a class="topnav-link" href={url(`#${n.id}`)} data-nav={n.id}><Icon name={n.icon} />{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <nav class="tabbar" aria-label="Sections">
+      {bottomNav.map((n) => (
+        <a class="tabbar-link" href={url(`#${n.id}`)} data-nav={n.id} data-nav-also={n.also}>
+          <Icon name={n.icon} /><span>{n.label}</span>
+        </a>
+      ))}
+    </nav>
+    <script>
+      // Highlight the nav item for the section on screen. Sections carry data-section; links carry data-nav
+      // (and data-nav-also for tabs that cover several sections).
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+      const mark = (id: string) => {
+        for (const a of links) {
+          const ids = [a.dataset.nav, ...(a.dataset.navAlso ?? '').split(' ')].filter(Boolean);
+          if (ids.includes(id)) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      };
+      if (sections.length) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) if (e.isIntersecting) mark((e.target as HTMLElement).dataset.section!);
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        sections.forEach((s) => seen.observe(s));
+      }
+    </script>
+  </body>
+</html>
