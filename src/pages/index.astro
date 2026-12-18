@@ -34,10 +34,33 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
 // Pilot stage track: how far each piece of work has got. Pilot = built and in testing; Built, not live = built only.
 const stages = ['Built', 'Testing', 'Live'];
 const reached = (status: string) => (status === 'Pilot' ? 2 : 1);
+
+// Structured data for search engines: who this page is about. Facts come from career.ts and the contact links.
+const home = new URL(url(), Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: home,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Suhas V Bhandari',
+    alternateName: 'Suhas Bhandari',
+    jobTitle: 'Product Manager',
+    description: 'AI Builder PM. Builds the AI systems Deccan Herald and Prajavani use every day.',
+    url: home,
+    image: new URL(url('og.png'), Astro.site).href,
+    worksFor: { '@type': 'Organization', name: jobs[0].org },
+    alumniOf: degrees.map((d) => ({ '@type': 'CollegeOrUniversity', name: d.org })),
+    address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+    knowsAbout: ['Product management', 'AI products', 'LLM evaluation', 'Newsroom tools', 'Subscriptions', 'SEO'],
+    sameAs: ['https://www.linkedin.com/in/suhas-v-bhandari/', 'https://github.com/suhasbhandari-PM'],
+  },
+};
 ---
 <Base
   title="Suhas Bhandari | AI Builder PM"
-  description="Product manager who builds and runs AI systems used daily at Deccan Herald and Prajavani: an AI recommender, CMS AI tools and an LLM-assisted Kannada calendar. Full resume as Markdown at resume.md."
+  description="AI Builder PM in Bengaluru. I build and run the AI systems Deccan Herald and Prajavani use daily: a story recommender, CMS AI tools and a Kannada calendar."
+  schema={schema}
 >
   <section class="fold theme-dark" id="home" data-section="home">
     <div class="wrap">

@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { p } = Astro.props;
 const d = p.data;
 ---
-<Base title={`${d.title} | Suhas Bhandari`} description={d.summary}>
+<Base title={`${d.title} | Suhas Bhandari`} description={d.tagline} type="article">
   <section class="fold-auto theme-dark">
     <div class="wrap">
       <a class="back" href={url('work/')}><Icon name="back" />All work</a>

@@ -119,6 +119,19 @@ from generic templates (no cream-and-serif look, no all-caps labels, no identica
   first thing in every page body is a pair of links to `resume.md` and `llms.txt`, kept off screen until focused
   (the skip-link pattern), and the home meta description names `resume.md`.
 
+## Search and link previews
+
+- `Base.astro` writes the title, description, canonical URL, Open Graph and Twitter tags on every page. Pages pass
+  `title` and `description`; case studies also pass `type="article"` and use their one-line tagline as the
+  description (kept under about 160 characters so search results do not cut it).
+- One shared preview image, `public/og.png` (1200x630). Its source is `tools/og.html`: open it in Chrome at a
+  1200x630 viewport and screenshot it to `public/og.png`. Change it when the headline or the three results change.
+- The home page passes a `schema` prop: JSON-LD `ProfilePage` with a `Person` (job, employer and degrees from
+  `career.ts`, LinkedIn and GitHub as `sameAs`).
+- `src/pages/sitemap.xml.ts` lists home, All work and every case study; each page links it in `<head>`.
+  `src/pages/robots.txt.ts` allows everything. On the `/portfolio-site` project URL crawlers read robots.txt only at
+  the domain root, so submit the sitemap in Google Search Console; robots.txt starts to count on a custom domain.
+
 ## Build and deploy
 
 ```bash

@@ -4,9 +4,13 @@ import Icon from '../components/Icon.astro';
 import { url } from '../lib';
 import { items } from '../data/catalog';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+// type: 'article' on case studies. schema: optional JSON-LD object for the page.
+interface Props { title: string; description: string; type?: 'website' | 'article'; schema?: Record<string, unknown> }
+const { title, description, type = 'website', schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// One shared 1200x630 link-preview image (source: tools/og.html).
+const ogImage = new URL(url('og.png'), Astro.site).href;
+const ogAlt = 'Suhas Bhandari, AI Builder PM: I build the AI systems two Karnataka newsrooms use every day.';
 
 type IconName = 'home' | 'systems' | 'how' | 'built' | 'led' | 'pilots' | 'career' | 'education' | 'contact' | 'work';
 interface NavItem { id: string; label: string; icon: IconName; also?: string }
@@ -52,10 +56,24 @@ const tabMenuAlso = 'career education contact';
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Suhas Bhandari, AI Builder PM" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <meta name="author" content="Suhas Bhandari" />
+    <link rel="sitemap" href={url('sitemap.xml')} />
     <meta name="theme-color" content="#1b1d22" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <link rel="alternate" type="text/markdown" href={url('resume.md')} title="Resume as Markdown" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
