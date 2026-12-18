@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib';
+import { items } from '../data/catalog';
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -16,7 +17,7 @@ const sections: NavItem[] = [
   { id: 'systems', label: 'AI systems', icon: 'systems' },
   { id: 'how', label: 'How I build', icon: 'how' },
   { id: 'built', label: 'Also built', icon: 'built' },
-  { id: 'led', label: 'Launches I led', icon: 'led' },
+  { id: 'led', label: 'Launches', icon: 'led' },
   { id: 'pilots', label: 'Pilots', icon: 'pilots' },
   { id: 'career', label: 'Career', icon: 'career' },
   { id: 'education', label: 'Education', icon: 'education' },
@@ -98,20 +99,24 @@ const tabMenuAlso = 'career education contact';
     </nav>
     <dialog class="menu" id="menu" aria-label="All sections">
       <div class="menu-head">
-        <span class="menu-title">Go to</span>
+        <span class="menu-title">On this page</span>
         <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><Icon name="close" /></button>
       </div>
-      <a class="menu-feature" href={url('work/')}><Icon name="all" />All work, by use case</a>
       <ul class="menu-list">
         {sections.map((n) => (
           <li><a class="menu-link" href={url(`#${n.id}`)} data-nav={n.id} data-menu-close><Icon name={n.icon} />{n.label}</a></li>
         ))}
       </ul>
+      <p class="menu-label">More</p>
+      <ul class="menu-more">
+        <li><a class="menu-row" href={url('work/')}><Icon name="all" /><span class="menu-row-text"><span class="menu-row-title">All work</span><span class="menu-row-sub">{items.length} pieces of work, by use case</span></span><Icon name="open" /></a></li>
+        <li><a class="menu-row" href={url('suhas-bhandari-ai-builder-pm.pdf')} download><Icon name="download" /><span class="menu-row-text"><span class="menu-row-title">Resume PDF</span><span class="menu-row-sub">One page, AI Builder PM</span></span></a></li>
+        <li><a class="menu-row" href={url('resume.md')}><Icon name="doc" /><span class="menu-row-text"><span class="menu-row-title">Resume for AI agents</span><span class="menu-row-sub">Plain Markdown</span></span></a></li>
+      </ul>
       <div class="menu-out">
         <a class="menu-out-link" href="https://www.linkedin.com/in/suhas-v-bhandari/">LinkedIn</a>
         <a class="menu-out-link" href="https://github.com/suhasbhandari-PM">GitHub</a>
         <a class="menu-out-link" href="mailto:suhas.bhandari@gmail.com">Email</a>
-        <a class="menu-out-link" href={url('suhas-bhandari-ai-builder-pm.pdf')} download>Resume PDF</a>
       </div>
     </dialog>
     <script>

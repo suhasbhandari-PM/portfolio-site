@@ -5,6 +5,7 @@ import { url, byOrder } from '../lib';
 import { jobs, degrees } from '../data/career';
 import Icon, { type IconName } from '../components/Icon.astro';
 import Pubs from '../components/Pubs.astro';
+import { items } from '../data/catalog';
 
 const all = (await getCollection('projects')).sort(byOrder);
 const group = (g: string) => all.filter((p) => p.data.group === g);
@@ -71,23 +72,21 @@ const reached = (status: string) => (status === 'Pilot' ? 2 : 1);
           return (
             <li>
               <a class="band" href={url(`work/${p.id}/`)}>
-                <span class="band-key" aria-hidden="true" />
                 <div class="band-figure"><span class="band-figure-value">{m.value}</span><span class="band-figure-label">{m.label}</span></div>
                 <div>
                   <h3 class="band-title"><Icon name={p.data.icon as IconName} />{p.data.title}</h3>
                   <p class="band-text">{p.data.tagline}</p>
-                </div>
-                <div class="band-meta">
-                  <Pubs org={p.data.org} />
-                  <span class="band-role">{p.data.role}</span>
-                  <span class="band-complexity">
-                    Build complexity
-                    <span class="meter" role="img" aria-label={`${p.data.complexity} of 5`}>
-                      {meter(p.data.complexity).map((on) => <span class={on ? 'meter-bar-on' : 'meter-bar'} />)}
+                  <div class="band-meta">
+                    <Pubs org={p.data.org} />
+                    <span>
+                      Complexity
+                      <span class="meter" role="img" aria-label={`${p.data.complexity} of 5`}>
+                        {meter(p.data.complexity).map((on) => <span class={on ? 'meter-bar-on' : 'meter-bar'} />)}
+                      </span>
                     </span>
-                  </span>
-                  <span class="cta">Read case study</span>
+                  </div>
                 </div>
+                <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
               </a>
             </li>
           );
@@ -129,7 +128,7 @@ const reached = (status: string) => (status === 'Pilot' ? 2 : 1);
           </li>
         ))}
       </ul>
-      <div class="board-after short-hide"><a class="button-quiet" href={url('work/')}>See all my work, by use case</a></div>
+      <div class="actions board-after"><a class="button" href={url('work/')}><Icon name="all" />See all {items.length} pieces of work</a></div>
     </div>
   </section>
 

@@ -39,10 +39,10 @@ with its own background theme:
 
 | Section | Theme | Content |
 |---|---|---|
-| Home | dark | Headline, the three flagship systems drawn as pipelines with their results, the 2.35× launch line, actions |
-| Systems | light | Three bands: result, title, tagline, role, build complexity (five bars), case-study button |
+| Home | dark | Headline, the three flagship systems as pipelines (phones: name and result on one line, steps below), the 2.35× launch line, actions |
+| Systems | light | Three rows: result, then icon and name, tagline (desktop only), paper badges and complexity bars, round open button |
 | How I build | turmeric | Four habits, each with an icon, the habit as heading, one real number and a short detail |
-| Built | light | Price-board list of other hands-on builds with their main result; link to All work |
+| Built | light | Price-board list of other hands-on builds with their main result; primary button to All work with the item count |
 | Led | dark | Team launches with large results |
 | Pilots | tint | Three columns: icon, status, key number, and a Built / Testing / Live stage track |
 | Career | light | Vertical timeline: dates, rail, then company, role, a one-line caption and (desktop) a detail |
@@ -61,12 +61,13 @@ in the browser console and expect every value to be 0 or less:
 
 Navigation: on desktop (1024px and wider) the header carries an All work button, icon links for six sections and a
 Menu button; on phones a bottom bar (Home, Systems, How I build, Work, Menu) replaces it, with "Work" covering Built,
-Led and Pilots. Menu opens a `<dialog>` listing All work, every section, LinkedIn, GitHub and email; it is marked
+Led and Pilots. Menu opens a `<dialog>`: "On this page" (every section, two columns), "More" (All work, resume PDF, resume for AI
+agents, each with a one-line description), then LinkedIn, GitHub and email; it is marked
 current for the sections that only it lists. An IntersectionObserver marks the link for the section in the middle of
 the screen with `aria-current`.
 
-Clickable things always look clickable: large items (system bands, launch results) carry a bordered "Read case
-study" button; compact list rows (board rows, All work items) carry a round chevron button. Rows that do not link
+Clickable things always look clickable: launch results carry a bordered "Read case study" button; system rows,
+board rows, pilot columns and All work items carry a round chevron button. Rows that do not link
 anywhere have neither.
 
 All work page (`/work/`): not bound by the one-screen rule. A dark header with resume downloads, search and a status filter (All,

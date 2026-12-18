@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib';
 import Pubs from '../../components/Pubs.astro';
+import Icon from '../../components/Icon.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -15,7 +16,7 @@ const d = p.data;
 <Base title={`${d.title} | Suhas Bhandari`} description={d.summary}>
   <section class="fold-auto theme-dark">
     <div class="wrap">
-      <a class="back" href={url('work/')}>Back to all work</a>
+      <a class="back" href={url('work/')}><Icon name="back" />All work</a>
       <h1 class="title">{d.title}</h1>
       <p class="facts"><span>{d.status}</span><span>{d.role}</span><Pubs org={d.org} /><span>Build complexity {d.complexity} of 5</span></p>
       {d.metrics.length > 0 && (
