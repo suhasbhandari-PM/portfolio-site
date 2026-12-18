@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url, byOrder } from '../lib';
 import { jobs, degrees } from '../data/career';
-import Icon from '../components/Icon.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import Pubs from '../components/Pubs.astro';
 
 const all = (await getCollection('projects')).sort(byOrder);
@@ -15,20 +15,24 @@ const pilots = group('pilot');
 
 // Hero: each flagship system drawn as its pipeline, ending in its result. Facts from projects.yaml / the master.
 const pipes = [
-  { id: 'also-read', name: 'Also Read', steps: ['Story archive', 'Embeddings', 'LLM grader'], out: '~500', outLabel: 'articles a day' },
-  { id: 'cms-tools', name: 'CMS AI tools', steps: ['Article', 'Prompt sheet', 'LLM proxy'], out: '30% → 95%', outLabel: 'articles with SEO' },
-  { id: 'calendar', name: 'Kannada calendar', steps: ['Bureau form', 'LLM import', 'Router'], out: '0 → 368', outLabel: 'weekly search clicks' },
-];
+  { id: 'also-read', icon: 'pages', name: 'Also Read', steps: ['Story archive', 'Embeddings', 'LLM grader'], out: '~500', outLabel: 'articles a day' },
+  { id: 'cms-tools', icon: 'puzzle', name: 'CMS AI tools', steps: ['Article', 'Prompt sheet', 'LLM proxy'], out: '30% → 95%', outLabel: 'articles with SEO' },
+  { id: 'calendar', icon: 'calendar', name: 'Kannada calendar', steps: ['Bureau form', 'LLM import', 'Router'], out: '0 → 368', outLabel: 'weekly search clicks' },
+] as const;
 
-
+// How I build: each habit leads with one real number from the master resume.
 const principles = [
-  { title: 'AI agents do the typing', text: 'I build with Claude Code, Codex and OpenCode in multi-agent setups: planner, researcher and implementer agents, routine work sent to cheaper models, and one rule set shared across five agent tools.' },
-  { title: 'Evaluations pick the model', text: 'Blinded grading, recall audits, kappa and AUC decide what ships. Prajavani changed embedding models only after separation rose from 0.61 to 0.88.' },
-  { title: 'Every call has a known cost', text: 'LLM grading costs about $0.0025 a story. The recommender replaced a $300-a-month add-on and runs on a few dollars a month.' },
-  { title: 'Failure is planned for', text: 'Fallbacks when a model call fails, rollouts by user role, blue-green cutovers, and builds that publish only when the data changed.' },
-];
+  { icon: 'robot', figure: '5', label: 'AI coding tools on one shared rule set', title: 'AI agents do the typing', text: 'Planner, researcher and implementer agents in Claude Code, Codex and OpenCode, with routine work sent to cheaper models.' },
+  { icon: 'check', figure: '0.61 → 0.88', label: 'Prajavani embedding AUC after the switch', title: 'Evaluations pick the model', text: 'Blinded grading, recall audits, kappa and AUC decide what ships, not a demo.' },
+  { icon: 'coin', figure: '$0.0025', label: 'to grade one story with an LLM', title: 'Every call has a known cost', text: 'The recommender replaced a $300-a-month add-on and runs on a few dollars a month.' },
+  { icon: 'rollback', figure: '4 hours', label: 'calendar rebuild cycle, published only on new data', title: 'Failure is planned for', text: 'Fallbacks when a model call fails, rollouts by user role, staged cutovers with rollback.' },
+] as const;
 
 const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
+
+// Pilot stage track: how far each piece of work has got. Pilot = built and in testing; Built, not live = built only.
+const stages = ['Built', 'Testing', 'Live'];
+const reached = (status: string) => (status === 'Pilot' ? 2 : 1);
 ---
 <Base
   title="Suhas Bhandari | AI Builder PM"
@@ -41,7 +45,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
       <ul class="pipes" aria-label="Three systems and their results">
         {pipes.map((p, i) => (
           <li class="pipe">
-            <span class="pipe-name">{p.name}</span>
+            <span class="pipe-name"><Icon name={p.icon} />{p.name}</span>
             <ol class="pipe-steps" style={`--delay:${0.15 + i * 0.25}s`}>
               {p.steps.map((s) => <li class="pipe-step">{s}</li>)}
             </ol>
@@ -70,7 +74,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
                 <span class="band-key" aria-hidden="true" />
                 <div class="band-figure"><span class="band-figure-value">{m.value}</span><span class="band-figure-label">{m.label}</span></div>
                 <div>
-                  <h3 class="band-title">{p.data.title}</h3>
+                  <h3 class="band-title"><Icon name={p.data.icon as IconName} />{p.data.title}</h3>
                   <p class="band-text">{p.data.tagline}</p>
                 </div>
                 <div class="band-meta">
@@ -99,8 +103,10 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
       <div class="principles">
         {principles.map((x) => (
           <div class="principle">
+            <span class="principle-icon" aria-hidden="true"><Icon name={x.icon} /></span>
             <h3 class="principle-title">{x.title}</h3>
-            <p class="principle-text">{x.text}</p>
+            <p class="principle-figure"><span class="principle-figure-value">{x.figure}</span><span class="principle-figure-label">{x.label}</span></p>
+            <p class="principle-text short-hide">{x.text}</p>
           </div>
         ))}
       </div>
@@ -115,8 +121,8 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
         {built.map((p) => (
           <li>
             <a class="board-row" href={url(`work/${p.id}/`)}>
-              <span class="board-name">{p.data.title}</span>
-              <span class="board-text">{p.data.tagline}</span>
+              <span class="board-name"><Icon name={p.data.icon as IconName} />{p.data.title}</span>
+              <span class="board-text short-hide">{p.data.tagline}</span>
               <span class="board-value">{p.data.metrics[0]?.value ?? ''}</span>
               <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
             </a>
@@ -135,7 +141,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
         {led.map((p) => (
           <a class="result" href={url(`work/${p.id}/`)}>
             {p.data.metrics[0] && <span class="result-figure">{p.data.metrics[0].value}</span>}
-            <span class="result-label">{p.data.title}</span>
+            <span class="result-label"><Icon name={p.data.icon as IconName} />{p.data.title}</span>
             <p class="result-text">{p.data.metrics[0] ? `${p.data.metrics[0].label[0].toUpperCase()}${p.data.metrics[0].label.slice(1)}. ` : ''}{p.data.tagline}</p>
             <span class="cta">Read case study</span>
           </a>
@@ -147,18 +153,31 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
   <section class="fold theme-tint" id="pilots" data-section="pilots">
     <div class="wrap">
       <h2 class="heading">Pilots, not live yet</h2>
-      <p class="lead">Built and in testing with editorial. None of these are presented as shipped.</p>
-      <ul class="board">
-        {pilots.map((p) => (
-          <li>
-            <a class="board-row" href={url(`work/${p.id}/`)}>
-              <span class="board-name">{p.data.title}</span>
-              <span class="board-text">{p.data.tagline}</span>
-              <span class="board-status">{p.data.status}</span>
-              <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
-            </a>
-          </li>
-        ))}
+      <p class="lead short-hide">Built and in testing with editorial. None of these are presented as shipped.</p>
+      <ul class="pilots">
+        {pilots.map((p) => {
+          const n = reached(p.data.status);
+          const m = p.data.metrics[0];
+          return (
+            <li>
+              <a class="pilot" href={url(`work/${p.id}/`)}>
+                <span class="pilot-icon" aria-hidden="true"><Icon name={p.data.icon as IconName} /></span>
+                <span class="pilot-head">
+                  <span class="pilot-title">{p.data.title}</span>
+                  <span class="pilot-status">{p.data.status}</span>
+                </span>
+                {m && <span class="pilot-figure"><span class="pilot-figure-value">{m.value}</span><span class="pilot-figure-label">{m.label}</span></span>}
+                <span class="pilot-text">{p.data.tagline}</span>
+                <span class="pilot-foot">
+                  <ol class="track" aria-label={`Stage: ${stages[n - 1]}`}>
+                    {stages.map((s, i) => <li class={i < n ? 'track-done' : 'track-next'}>{s}</li>)}
+                  </ol>
+                  <span class="cta-icon" aria-hidden="true"><Icon name="open" /></span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>
@@ -167,29 +186,31 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     <div class="wrap">
       <h2 class="heading">Career</h2>
       <p class="lead short-hide">9 years building consumer products, 6 of them as a product manager.</p>
-      <ul class="timeline" aria-label="Experience">
+      <ol class="tl-list" aria-label="Experience">
         {jobs.map((j) => (
-          <li class="entry">
-            <div class="entry-logos">
-              {j.logos.map((l, i) => <span class={`${l.dark ? 'logo-tile-dark' : 'logo-tile'}${i > 0 ? ' logo-extra' : ''}`}><img class="logo" src={url(l.src)} alt={l.alt} loading="lazy" /></span>)}
-            </div>
-            <div>
-              <p class="entry-caption">{j.caption}</p>
-              <h3 class="entry-title">{j.title}</h3>
-              <p class="entry-org">{j.org}, {j.place}. {j.dates}</p>
-              <p class="entry-note">{j.note}</p>
+          <li class="tl">
+            <span class="tl-dates">{j.dates}</span>
+            <span class="tl-rail" aria-hidden="true" />
+            <div class="tl-body">
+              <div class="entry-logos">
+                {j.logos.map((l, i) => <span class={`${l.dark ? 'logo-tile-dark' : 'logo-tile'}${i > 0 ? ' logo-extra' : ''}`}><img class="logo" src={url(l.src)} alt={l.alt} loading="lazy" /></span>)}
+              </div>
+              <h3 class="tl-org">{j.org}</h3>
+              <p class="tl-role">{j.title}, {j.place}</p>
+              <p class="tl-caption">{j.caption}</p>
+              <p class="tl-note">{j.note}</p>
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <section class="fold theme-tint" id="education" data-section="education">
+  <section class="fold-fit theme-tint" id="education" data-section="education">
     <div class="wrap">
       <h2 class="heading">Education</h2>
       <p class="lead">A science grounding first: biotechnology in Bengaluru, then microbiology in Germany.</p>
-      <ul class="timeline" aria-label="Education">
+      <ul class="degrees" aria-label="Education">
         {degrees.map((d) => (
           <li class="entry">
             <div class="entry-logos">
@@ -205,7 +226,7 @@ const meter = (n: number) => [1, 2, 3, 4, 5].map((i) => i <= n);
     </div>
   </section>
 
-  <section class="fold theme-dark" id="contact" data-section="contact">
+  <section class="fold-fit theme-dark" id="contact" data-section="contact">
     <div class="wrap">
       <h2 class="title">Hiring an AI Builder PM? Let's talk.</h2>
       <div class="actions">

@@ -4,10 +4,10 @@
   python tools/downloads.py
 
 Reads Port/tools/job-search-pipeline/resume/pm-cv-ai-builder.md (private), applies the public-site limits
-(no phone number, no rupee figures), and writes:
+(no phone number; rupee values are allowed except subscription and ePaper revenue), and writes:
   public/suhas-bhandari-ai-builder-pm.pdf   one-page PDF, built with that repo's resume/tools/build.py
   public/resume.md                         the same resume as plain Markdown, for AI agents and quick reading
-Fails if anything rupee-like or a phone number survives.
+Fails if a phone number or a monthly subscription revenue figure is in the text.
 """
 from __future__ import annotations
 
@@ -28,7 +28,6 @@ MD_OUT = SITE / "public" / "resume.md"
 # Each public edit: (pattern, replacement). Patterns must match, so a changed resume is noticed.
 EDITS = [
     (r" \| \(\+91\) [\d ]+", ""),                           # phone number in the contact line
-    (r"; about ₹75 lakh in sponsorship revenue", ""),       # microsites revenue in rupees
 ]
 
 
@@ -37,8 +36,8 @@ def public_text(text: str) -> str:
         text, n = re.subn(pattern, repl, text)
         if n == 0:
             sys.exit(f"downloads.py: pattern not found, check the resume: {pattern}")
-    if "₹" in text or re.search(r"\+91|\b\d{5} \d{5}\b", text):
-        sys.exit("downloads.py: a rupee figure or phone number is still in the text")
+    if re.search(r"\+91|\b\d{5} \d{5}\b", text) or re.search(r"lakh a month", text):
+        sys.exit("downloads.py: a phone number or a monthly subscription revenue figure is in the text")
     return text
 
 

@@ -11,6 +11,8 @@ const projects = defineCollection({
     tagline: z.string().max(95),
     // flagship: the three AI systems; built: other hands-on builds; led: team-led products; pilot: not live
     group: z.enum(['flagship', 'built', 'led', 'pilot']),
+    // name of a line icon in components/Icon.astro that depicts the work
+    icon: z.string(),
     order: z.number(),
     // 1-5, how hard it was to build (not impact). Drives ordering and the complexity meter.
     complexity: z.number().int().min(1).max(5),

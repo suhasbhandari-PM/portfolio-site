@@ -7,6 +7,7 @@ also-read:
   title: Also Read newsroom AI platform
   tagline: "Embedding search, LLM grading and offline evals behind a recommender editors use daily."
   group: flagship
+  icon: pages
   order: 1
   complexity: 5
   role: Built hands-on
@@ -50,6 +51,7 @@ cms-tools:
   title: CMS AI tool suite
   tagline: "Chrome extension, hosted editor and LLM proxy for SEO, infographics and social posts."
   group: flagship
+  icon: puzzle
   order: 2
   complexity: 4
   role: Built hands-on
@@ -91,6 +93,7 @@ calendar:
   title: Kannada calendar and Panchanga
   tagline: "Run by district bureaus: LLM import, Apps Script routing, checked Panchanga data."
   group: flagship
+  icon: calendar
   order: 3
   complexity: 4
   role: Designed and built alone
@@ -128,6 +131,7 @@ print-to-digital:
   title: Print-to-digital pipeline
   tagline: "An LLM layer turns print copy into a wirefeed the CMS ingests on its own."
   group: built
+  icon: newspaper
   order: 4
   complexity: 3
   role: Built hands-on
@@ -148,6 +152,7 @@ namma-krishi:
   title: Namma Krishi Prices
   tagline: "Daily scraper and bilingual price site for 147 commodities in 177 markets."
   group: built
+  icon: sprout
   order: 5
   complexity: 3
   role: Built hands-on, led an APM and a designer
@@ -170,6 +175,7 @@ elections:
   title: Election widgets
   tagline: "D3 maps and live tallies for six state elections, via a secure Apps Script layer."
   group: built
+  icon: pin
   order: 6
   complexity: 3
   role: Built hands-on
@@ -193,6 +199,7 @@ editorial-insights:
   title: Editorial analytics dashboard
   tagline: "Hourly GA4 and CMS views with story lifecycle classes."
   group: built
+  icon: chart
   order: 7
   complexity: 2
   role: Built hands-on
@@ -210,6 +217,7 @@ reconciliation:
   title: Payments reconciliation dashboard
   tagline: "Cross-matches Razorpay and AccessType payment records."
   group: built
+  icon: swap
   order: 8
   complexity: 2
   role: Built hands-on
@@ -227,6 +235,7 @@ subscriptions:
   title: ePaper revamp and premium subscriptions
   tagline: "Mobile-first ePaper with freemium and OTP login, then premium for both brands."
   group: led
+  icon: crown
   order: 9
   complexity: 3
   role: Led a team of developers, QA and design
@@ -246,11 +255,17 @@ microsites:
   title: Sponsored event microsites
   tagline: "Festival and event sites that need only editorial updates after launch."
   group: led
+  icon: sparkle
   order: 10
   complexity: 2
   role: Ideated, built and managed
   status: Live
   org: Deccan Herald and Prajavani
+  metrics:
+    - value: "~₹75 lakh"
+      label: sponsorship revenue across the program
+    - value: "~₹15 lakh"
+      label: from Mysuru Dasara 2026
   summary: >-
     A program of sponsored festival and event sites (Mysuru Dasara, Deepawali, Ugadi, a wedding hub), built so that
     after launch only editorial content needs updating.
@@ -261,6 +276,7 @@ discover:
   title: Google Discover predictions
   tagline: "A calibrated model scores every story before publishing. Shadow mode."
   group: pilot
+  icon: compass
   order: 11
   complexity: 4
   role: Built hands-on
@@ -278,6 +294,7 @@ dharane:
   title: Dharane content and social engine
   tagline: "Rule-based Kannada crop-price stories and social cards. POC with editorial."
   group: pilot
+  icon: tag
   order: 12
   complexity: 3
   role: Built hands-on
@@ -287,6 +304,8 @@ dharane:
     Rule-based Kannada crop-price roundups and sharp-move drafts from the Namma Krishi feed, with data safeguards,
     an editor desk, and social price cards and videos. Drafts reach the CMS through the extension; nothing is
     auto-published. In a proof of concept with editorial.
+  metrics:
+    - { value: "10 crops", label: "in the pilot, drafted from the daily Namma Krishi price feed" }
   stack: [Python, Chrome extension, Remotion]
   source: "Project Library, Not live yet: Dharane Content and Social Engine"
 
@@ -294,6 +313,7 @@ aqi:
   title: AQI widgets and article engine
   tagline: "AQI cards, district pages and article drafts from 42 stations."
   group: pilot
+  icon: wind
   order: 13
   complexity: 3
   role: Built hands-on
@@ -302,5 +322,7 @@ aqi:
   summary: >-
     AQI cards and district pages from 42 government stations, with rule-based English and Kannada article drafts
     for spikes, streaks and records. Built to meet search demand DH already gets impressions for.
+  metrics:
+    - { value: "42 stations", label: "government air-quality stations across 31 districts" }
   stack: [Python, JavaScript, OpenAQ]
   source: "Project Library, Not live yet: AQI Widgets and Article Engine"

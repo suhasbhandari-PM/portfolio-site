@@ -35,7 +35,7 @@ Product team of 8 (3 developers, 2 QA, 1 designer, 1 APM, 1 data analyst) | ~12M
 #### Products led
 
 - **Subscriptions:** led the ePaper revamp (mobile-first, freemium, OTP login, one payment gateway) and premium launch for DH and PV; subscription revenue about 2.35x the pre-revamp level, DH yearly sign-ups from about 37 to 88 a month
-- **Sponsored microsites:** ideated and built festival and event microsites (Mysuru Dasara, Deepawali, Ugadi, a wedding hub)
+- **Sponsored microsites:** ideated and built festival and event microsites (Mysuru Dasara, Deepawali, Ugadi, a wedding hub); about ₹75 lakh in sponsorship revenue
 
 #### Pilots (not yet live)
 

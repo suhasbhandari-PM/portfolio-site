@@ -10,8 +10,8 @@ export interface Entry { caption?: string; title: string; org: string; place: st
 export const jobs: Entry[] = [
   {
     caption: 'Built the AI tools two newsrooms use daily, and took subscription revenue to 2.35×.',
-    title: 'Product Manager',
-    org: 'The Printers Mysore (Deccan Herald and Prajavani)',
+    title: 'Product Manager for Deccan Herald and Prajavani',
+    org: 'The Printers Mysore',
     place: 'Bengaluru',
     dates: 'Dec 2024 to now',
     note: 'Product team of 8 across two news brands with about 12M monthly users. I manage an APM and an Assistant Manager for UI/UX design.',
@@ -24,7 +24,7 @@ export const jobs: Entry[] = [
   {
     caption: 'Took a UPSC site from zero to launch, then grew its search traffic 300%.',
     title: 'Associate Product Manager',
-    org: 'Greater Than Educational Technologies (Narayana Group edtech)',
+    org: 'Greater Than Edtech (Narayana Group)',
     place: 'Bengaluru',
     dates: 'Nov 2022 to Nov 2024',
     note: 'Defined the paid UPSC app, and used Mixpanel and user interviews to find where learners dropped off.',
@@ -33,7 +33,7 @@ export const jobs: Entry[] = [
   {
     caption: 'Rose from associate to director, building learning products for 7 lakh+ students.',
     title: 'Director',
-    org: "BYJU'S (Think & Learn)",
+    org: "BYJU'S",
     place: 'Bengaluru',
     dates: 'Apr 2017 to Oct 2022',
     note: 'An in-app science lab where students ran experiments reached 5 to 6 lakh students; interactive modules saw 80% completion.',

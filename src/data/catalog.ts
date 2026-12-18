@@ -1,7 +1,7 @@
 // Every piece of work in the master resume (Professional Experience, Standalone Projects and the Project Library,
 // "Not live yet" included), grouped by use case for the All work page.
 // Items with a case study only name the project id: title, line, status and figure come from projects.yaml.
-// Public-site limits apply (see AGENTS.md): no rupees, no machine addresses or editor names.
+// Public-site limits apply (see AGENTS.md): no subscription or ePaper revenue in rupees, no machine addresses or editor names.
 
 export interface Group { id: string; label: string; intro: string }
 export interface Item {
@@ -48,9 +48,9 @@ export const items: Item[] = [
   { group: 'revenue', project: 'microsites' },
   { group: 'revenue', title: 'Deccan Herald Home Top with Premium', line: 'New homepage top combining top stories with a premium block. The first shipped piece of the site revamp.', status: 'Live', org: 'Deccan Herald' },
   { group: 'revenue', title: 'Nav Bar V2 and Prajavani Home Top', line: 'The next revamp pieces: premium and ePaper entry points in navigation and on the homepage.', status: 'Built, not live', org: tpml },
-  { group: 'revenue', title: 'Premium for students', line: 'Landing pages for an exam-focused student plan on both brands.', status: 'Built, not live', org: tpml },
+  { group: 'revenue', title: 'Premium for students', line: 'Landing pages for an exam-focused student plan on both brands, at ₹699 with ₹1,999 shown struck through.', status: 'Built, not live', org: tpml },
   { group: 'revenue', title: 'Sudha and Mayura digital magazines', line: 'Prototype reader and bundle plan for two print-only magazines.', status: 'In discussion', org: 'The Printers Mysore' },
-  { group: 'revenue', title: 'App revamp', line: 'Plan to bring premium, ads and payments to the apps, with build and buy weighed. The website sells, the app retains.', status: 'Planning', org: tpml },
+  { group: 'revenue', title: 'App revamp', line: 'Plan to bring premium, ads and payments to the apps. Build (about 7 months) weighed against buying Quintype\'s app service at ₹80,000 a month.', status: 'Planning', org: tpml },
 
   // Analytics and internal tools
   { group: 'analytics', project: 'editorial-insights' },

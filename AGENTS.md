@@ -7,12 +7,14 @@ decisions are in `ARCHITECTURE.md`.
 
 - Every fact in `src/data/projects.yaml`, `src/data/catalog.ts` and `src/data/career.ts` must trace to the master resume's Project Library
   (`Port/tools/job-search-pipeline/resume/pm-cv-master.md`). Change the master first, then this file.
-- Public-site limits: revenue as percentages or multiples only, never rupees; no internal machine addresses, editor
+- Public-site limits: rupee values from the master may be shown, except subscription and ePaper revenue, which stay
+  as percentages or multiples (user decision 2026-12-18); no internal machine addresses, editor
   names, unpublished stories or keys; anything not live is labelled Pilot or "Built, not live".
 
 ## Layout
 
-- Every home-page section fills exactly one screen on phones and desktops. Check with the measuring script in
+- Every home-page section fills exactly one screen on phones and desktops, except Education and Contact, which take
+  their natural height on phones (`.fold-fit`, user decision 2026-12-18) because their content is short. Check with the measuring script in
   `ARCHITECTURE.md` at 390x844, 360x740, 1366x768 and 1440x900 after any content or style change.
 - Each section has its own background theme; two neighbouring sections never share one.
 
