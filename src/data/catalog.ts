@@ -35,6 +35,7 @@ export const items: Item[] = [
   { group: 'ai', title: 'Data chat', line: 'Editors ask a question and get a chart; the server checks every number against the query. Grew out of Ask the Archive.', status: 'Pilot', org: tpml },
   { group: 'ai', project: 'discover' },
   { group: 'ai', project: 'dharane' },
+  { group: 'ai', title: 'Multi-agent coding setup', line: 'How the tools on this site get built: planner, researcher and implementer agents in Claude Code, Codex and OpenCode, a rule file per project, and custom skills for repeat jobs such as resizing one ad into every format.', status: 'In daily use', figure: '46 projects', org: tpml },
   { group: 'ai', title: 'Story success predictor', line: 'Model that predicts whether a Deccan Herald story reaches 2,000 users, tested on time-based splits with an abstain band.', status: 'Experiment', org: 'Deccan Herald' },
 
   // Data products for readers

@@ -7,11 +7,11 @@ Bengaluru| suhas.bhandari@gmail.com | [linkedin.com/in/suhas-v-bhandari](https:/
 
 ## Profile
 
-Product Manager who builds and runs AI systems in production. Built a newsroom AI platform, a CMS AI tool suite and an LLM-assisted Kannada calendar, all in daily use at Deccan Herald and Prajavani. Builds with Claude Code, Codex and OpenCode in multi-agent setups; picks models through offline evaluations, tracks cost per call, and designs for safe fallback and rollback. 9 years in consumer products, 6 of them in product management.
+Product Manager who builds and runs AI systems in production. Built a newsroom AI platform, a CMS AI tool suite and an LLM-assisted Kannada calendar, all in daily use at Deccan Herald and Prajavani. Builds with Claude Code, Codex and OpenCode in multi-agent setups. Designs AI products with a person in the loop or hard-coded rules, so they hold up when models change. 9 years in consumer products, 6 of them in product management.
 
 ## Skills
 
-**AI/LLM:** embeddings and semantic search, LLM grading and evaluation (precision, recall, kappa), model selection and cost tracking, prompt governance, OpenRouter | **AI coding:** Claude Code, Codex, OpenCode; multi-agent setups with planner, researcher and implementer subagents, task routing to cheaper models, and shared agent rules across harnesses | **Build:** Python, JavaScript, Google Apps Script, Chrome Extensions, HTML/CSS, Supabase, Cloudflare Pages, GitHub Actions, Remotion, D3 | **Analytics:** GA4 and Search Console APIs, Mixpanel, Google Tag Manager, dataLayer design | **PM:** discovery, PRDs, user interviews, roadmaps, stakeholder management
+**AI/LLM:** embeddings and semantic search, LLM grading and evaluation (precision, recall, kappa), model selection and cost tracking, prompt governance, OpenRouter | **AI coding:** Claude Code, Codex, OpenCode; multi-agent setups with planner, researcher and implementer subagents, task routing to cheaper models, agent rule files in 46 projects and custom skills for repeat jobs | **Build:** Python, JavaScript, Google Apps Script, Chrome Extensions, HTML/CSS, Supabase, Cloudflare Pages, GitHub Actions, Remotion, D3 | **Analytics:** GA4 and Search Console APIs, Mixpanel, Google Tag Manager, dataLayer design | **PM:** discovery, PRDs, user interviews, roadmaps, stakeholder management
 
 ## Professional Experience
 

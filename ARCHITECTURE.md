@@ -41,7 +41,7 @@ with its own background theme:
 |---|---|---|
 | Home | dark | Headline, the three flagship systems as pipelines (phones: name and result on one line, steps below), the 2.35× launch line, actions |
 | Systems | light | Three rows: result, then icon and name, tagline (desktop only), paper badges and complexity bars, round open button |
-| How I build | turmeric | Four habits, each with an icon, the habit as heading, one real number and a short detail |
+| How I build | turmeric | Stance on AI products (human in the loop or hard-coded rules, from the master), then four habits, each with an icon, the habit as heading, one real number and a short detail (detail hidden on phones) |
 | Built | light | Price-board list of other hands-on builds with their main result; primary button to All work with the item count |
 | Led | dark | Team launches with large results |
 | Pilots | tint | Three columns: icon, status, key number, and a Built / Testing / Live stage track |

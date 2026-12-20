@@ -23,7 +23,7 @@ const pipes = [
 
 // How I build: each habit leads with one real number from the master resume.
 const principles = [
-  { icon: 'robot', figure: '5', label: 'AI coding tools on one shared rule set', title: 'AI agents do the typing', text: 'Planner, researcher and implementer agents in Claude Code, Codex and OpenCode, with routine work sent to cheaper models.' },
+  { icon: 'robot', figure: '46', label: 'projects with their own AI agent rules', title: 'AI agents do the typing', text: 'Multi-agent setups in Claude Code, Codex and OpenCode, custom skills for repeat jobs, routine work sent to cheaper models.' },
   { icon: 'check', figure: '0.61 → 0.88', label: 'Prajavani embedding AUC after the switch', title: 'Evaluations pick the model', text: 'Blinded grading, recall audits, kappa and AUC decide what ships, not a demo.' },
   { icon: 'coin', figure: '$0.0025', label: 'to grade one story with an LLM', title: 'Every call has a known cost', text: 'The recommender replaced a $300-a-month add-on and runs on a few dollars a month.' },
   { icon: 'rollback', figure: '4 hours', label: 'calendar rebuild cycle, published only on new data', title: 'Failure is planned for', text: 'Fallbacks when a model call fails, rollouts by user role, staged cutovers with rollback.' },
@@ -121,14 +121,14 @@ const schema = {
   <section class="fold theme-turmeric" id="how" data-section="how">
     <div class="wrap">
       <h2 class="heading">How I build</h2>
-      <p class="lead short-hide">The habits that make AI tools dependable enough for a newsroom to use every day.</p>
+      <p class="stance">My AI products don't run blind. Either a person checks what the AI does, or the AI works through rules and code that people wrote. That keeps them stable when the models change.</p>
       <div class="principles">
         {principles.map((x) => (
           <div class="principle">
             <span class="principle-icon" aria-hidden="true"><Icon name={x.icon} /></span>
             <h3 class="principle-title">{x.title}</h3>
             <p class="principle-figure"><span class="principle-figure-value">{x.figure}</span><span class="principle-figure-label">{x.label}</span></p>
-            <p class="principle-text short-hide">{x.text}</p>
+            <p class="principle-text">{x.text}</p>
           </div>
         ))}
       </div>
