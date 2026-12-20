@@ -5,50 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth harness for DH and PV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:#f2f4f7;--card:#fff;--ink:#0d1b2a;--mute:#5b6675;--line:#dde2e8;
+  --navy:#1b1d22;--sky:#8fd3ff;--pink:#ff5c8a;--bg:#f4f4f1;--card:#fff;--ink:#1b1d22;--mute:#5c5f66;--line:#d6d6d1;
   --live:#17915a;--pilot:#d98a00;--built:#2f6fe4;--todo:#97a1ad;
 }
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Schibsted Grotesk',Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1440px;margin:0 auto;padding:0 28px}
 
 /* top band */
 .top{background:var(--navy);color:#fff}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;padding-top:18px;padding-bottom:14px}
-h1{margin:0;font-size:30px;line-height:1.05;font-weight:300}
-h1 b{font-weight:600}
-.sub{margin:4px 0 0;color:#c4d3e3;font-size:14px}
+h1{margin:0;font-size:34px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+h1 b{font-weight:800;color:var(--hl,inherit)}
+.sub{margin:6px 0 0;color:#cfd0cc;font:400 16px/1.45 'Newsreader',Georgia,serif;max-width:80ch}
 .tabs{display:flex;gap:6px;grid-column:1/2;margin-top:10px;flex-wrap:wrap}
-.tab{border:1px solid #2c4a6b;background:transparent;color:#dbe7f3;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500}
+.tab{border:1.5px solid #5c5f66;font-weight:700;background:transparent;color:#dbe7f3;border-radius:0;padding:7px 14px;font-size:13px;font-weight:500}
 .tab:hover{border-color:var(--sky)}
-.tab[aria-pressed=true]{background:var(--sky);color:var(--navy);border-color:var(--sky)}
+.tab[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
 .tab:focus-visible,.node:focus-visible,.step:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .meta{display:flex;gap:14px;font-size:12px;color:#c4d3e3;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.meta i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.meta i{display:inline-block;width:10px;height:10px;border-radius:0;margin-right:5px;vertical-align:-1px}
 .meta b{color:#fff;font-size:16px;font-weight:600;margin-right:3px}
 .k-live{background:var(--live)}.k-pilot{background:var(--pilot)}.k-built{background:var(--built)}.k-todo{border:1.5px dashed #c4d3e3}
 .k-appr{border:2px solid var(--pink)}
 
 /* map */
 .mapsec{padding-top:16px}
-.hint{font-size:12.5px;color:var(--mute);margin:0 0 10px;min-height:18px}
+.hint{font-family:'Newsreader',Georgia,serif;font-size:15px;color:var(--mute);margin:0 0 10px;min-height:18px}
 .hint b{color:var(--ink)}
 .map{display:grid;grid-template-columns:1fr .85fr .95fr .95fr 1.9fr 1.05fr;gap:20px;position:relative}
-.col{background:var(--card);border-radius:12px;padding:10px 10px 8px;position:relative;box-shadow:0 1px 2px rgba(10,37,64,.06)}
+.col{background:var(--card);border-radius:0;padding:10px 10px 8px;position:relative;border:2px solid var(--ink)}
 .col:not(:last-child)::after{content:"›";position:absolute;right:-17px;top:42%;width:14px;height:22px;display:grid;place-items:center;font-size:22px;color:var(--navy);font-weight:600}
-.col.loopcol{box-shadow:0 0 0 2px var(--pink)}
+.col.loopcol{border-color:var(--pink);border-width:3px}
 .ch{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .num{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
-.ch h2{margin:0;font-size:13.5px;font-weight:600;line-height:1.15}
+.ch h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .ch h2 span{display:block;font-size:11px;color:var(--mute);font-weight:400}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .gname{font-size:10.5px;font-weight:600;color:var(--mute);margin:4px 0 3px;text-transform:none}
-.node{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:7px;padding:5px 7px;margin:0 0 5px;font-size:12.5px;line-height:1.2;transition:opacity .15s,box-shadow .15s,transform .15s}
-.node:hover{background:#fff;box-shadow:0 2px 8px rgba(10,37,64,.12)}
+.node{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:#fff;font-weight:500;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0;padding:5px 7px;margin:0 0 5px;font-size:12.5px;line-height:1.2;transition:opacity .15s,box-shadow .15s,transform .15s}
+.node:hover{background:#fff;border-color:var(--ink)}
 .node.live{--c:var(--live)}.node.pilot{--c:var(--pilot)}.node.built{--c:var(--built)}
 .node.todo{--c:transparent;border:1.5px dashed var(--todo);background:transparent;color:#4a5562}
 .node .s{margin-left:auto;font-size:10px;color:var(--mute);white-space:nowrap}
@@ -56,58 +56,59 @@ h1 b{font-weight:600}
 .map.focus .node.on{opacity:1}
 .node.hot{opacity:1!important;box-shadow:0 0 0 2px var(--pink);transform:translateX(2px)}
 .feedback{display:grid;grid-template-columns:1fr .85fr .95fr .95fr 1.9fr 1.05fr;gap:20px;margin-top:-2px}
-.fb{grid-column:5/7;height:20px;border:1.5px solid var(--navy);border-top:0;border-radius:0 0 12px 12px;position:relative}
+.fb{grid-column:5/7;height:20px;border:1.5px solid var(--navy);border-top:0;border-radius:0 0 6px 6px;position:relative}
 .fb::before{content:"";position:absolute;left:-6px;top:-8px;border:5.5px solid transparent;border-bottom:8px solid var(--navy)}
 .fb span{position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;background:var(--bg);padding:0 8px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 
 /* fold 2 */
 .story{margin-top:26px;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:20px}
-.panel{background:var(--card);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px rgba(10,37,64,.06)}
-.panel h3{margin:0;font-size:20px;font-weight:600;line-height:1.15}
-.panel .lede{margin:4px 0 12px;color:var(--mute)}
+.panel{background:var(--card);border-radius:0;padding:16px 18px;border:2px solid var(--ink)}
+.panel h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.panel .lede{margin:6px 0 12px;color:var(--mute);font:400 16px/1.45 'Newsreader',Georgia,serif}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
-.step{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.step{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:0;padding:10px;position:relative}
 .step:hover,.step.pin{border-color:var(--pink);background:#fff6f8}
-.step h4{margin:0 0 4px;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center}
+.step h4{margin:0 0 4px;font-size:14px;font-weight:800;display:flex;gap:6px;align-items:center}
 .step h4::before{counter-increment:s;content:counter(s);width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font-size:10.5px;display:grid;place-items:center}
-.step p{margin:0;font-size:12.5px}
+.step p{margin:0;font:400 14px/1.4 'Newsreader',Georgia,serif}
 .step .uses{margin-top:6px;font-size:11px;color:var(--mute)}
 .step.appr{border-top:3px solid var(--pink)}
 .goals3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.g3{text-align:left;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px}
+.g3{text-align:left;background:#fff;border:1px solid var(--line);border-radius:0;padding:12px}
 .g3:hover{border-color:var(--navy)}
 .g3 h4{margin:0 0 2px;font-size:15px}
 .g3 p{margin:2px 0;font-size:12.5px}
 .g3 .pull{color:var(--pink);font-weight:500}
-dl.gd{margin:0;display:grid;grid-template-columns:78px 1fr;gap:6px 10px;font-size:12.5px}
+dl.gd{margin:0;display:grid;grid-template-columns:84px 1fr;gap:6px 10px;font-size:13px}
+dl.gd dd{font:400 14.5px/1.4 'Newsreader',Georgia,serif}
 dl.gd dt{color:var(--mute)}dl.gd dd{margin:0}
-.proof{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px}
+.proof{margin-top:12px;border-top:2px solid var(--ink);padding-top:10px;font-size:12.5px}
 .proof div{margin-bottom:4px;display:flex;gap:6px}
-.pill{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px;color:#fff;white-space:nowrap;height:fit-content}
+.pill{font-size:10.5px;font-weight:600;border-radius:0;padding:1px 7px;color:#fff;white-space:nowrap;height:fit-content}
 .pill.live{background:var(--live)}.pill.pilot{background:var(--pilot)}.pill.built{background:var(--built)}.pill.todo{background:var(--todo)}
 
 .lower{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin:20px 0 10px}
-.lower h3{font-size:15px}
+.lower h3{font-size:18px}
 .bar{display:grid;grid-template-columns:140px 1fr 34px;align-items:center;gap:10px;margin-top:7px;font-size:12.5px}
-.track{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#eceff3}
+.track{display:flex;height:12px;border-radius:0;overflow:hidden;background:#e6e6e1}
 .track i{display:block;height:100%}
-ol.order{margin:8px 0 0;padding-left:18px;font-size:12.5px}
+ol.order{margin:8px 0 0;padding-left:18px;font:400 14.5px/1.45 'Newsreader',Georgia,serif}
 ol.order li{margin-bottom:4px}
-footer{font-size:11.5px;color:var(--mute);padding:6px 0 24px}
+footer{font:400 13px/1.4 'Newsreader',Georgia,serif;color:var(--mute);padding:6px 0 24px}
 
 /* drawer */
-.drawer{position:fixed;top:0;right:0;height:100vh;width:400px;max-width:92vw;background:#fff;box-shadow:-8px 0 30px rgba(10,37,64,.18);transform:translateX(105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:400px;max-width:92vw;background:#fff;border-left:2px solid var(--ink);transform:translateX(105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
 .drawer.open{transform:none}
 .dh{background:var(--navy);color:#fff;padding:16px 18px}
 .dh small{color:#c4d3e3}
-.dh h3{margin:4px 0 6px;font-size:22px;font-weight:500;line-height:1.15}
+.dh h3{margin:4px 0 6px;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .close{position:absolute;right:10px;top:10px;background:transparent;border:0;color:#fff;font-size:22px;width:36px;height:36px;border-radius:50%}
-.close:hover{background:#1c3a5c}
-.db{padding:14px 18px;overflow:auto;font-size:13.5px}
-.db h4{margin:14px 0 6px;font-size:12px;color:var(--mute);font-weight:600}
+.close:hover{background:#3a3c42}
+.db{padding:14px 18px;overflow:auto;font:400 15px/1.45 'Newsreader',Georgia,serif}
+.db h4{margin:16px 0 6px;font:700 12.5px/1.2 'Schibsted Grotesk',Arial,sans-serif;color:var(--mute)}
 .db p{margin:0}
-.use{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
-.use b{display:block;font-size:12.5px}
+.use{border:1px solid var(--line);border-radius:0;padding:8px 10px;margin-bottom:6px}
+.use b{display:block;font:700 13px/1.3 'Schibsted Grotesk',Arial,sans-serif}
 .use.none{color:var(--mute);border-style:dashed}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:1100px){.map,.feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{display:none}.col::after{display:none}.steps,.goals3{grid-template-columns:1fr 1fr}.story,.lower{grid-template-columns:1fr}.top .wrap{grid-template-columns:1fr}.meta{justify-content:flex-start}}
@@ -119,7 +120,7 @@ footer{font-size:11.5px;color:var(--mute);padding:6px 0 24px}
   <div class="wrap">
     <div>
       <h1><b>Growth harness</b> for Deccan Herald and Prajavani</h1>
-      <p class="sub">Give the system a business goal, not a task. Editorial wants reach, subscriptions want revenue and numbers, marketing wants sign-ups, ad ops wants yield. One foundation serves every goal; each goal's rivals become its guardrails.</p>
+      <p class="sub">Give the system a business goal, not a task. Editorial wants reach, subscriptions want revenue, marketing wants sign-ups, ad ops wants yield. One foundation serves every goal; each goal's rivals become its guardrails.</p>
     </div>
     <div class="meta" id="meta"></div>
     <nav class="tabs" id="tabs" aria-label="Choose a goal"></nav>
@@ -144,7 +145,7 @@ footer{font-size:11.5px;color:var(--mute);padding:6px 0 24px}
       <ol class="order">
         <li>BigQuery with GA4, Search Console and AT/RP; the reader identity join; first shared definitions.</li>
         <li>Search reach harness: most pieces are live and actions stay inside the CMS.</li>
-        <li>Subscription harnesses (numbers, then revenue) and quality sign-ups with a propensity model: on-site tests, approval queue, holdouts.</li>
+        <li>Subscription revenue and quality sign-ups with a propensity model: on-site tests, approval queue, holdouts.</li>
         <li>Reader messaging: push, then email, then WhatsApp, with consent and contact limits.</li>
         <li>Ad Manager data and the ad yield harness; front-end changes as reviewed pull requests.</li>
       </ol>
@@ -161,14 +162,14 @@ footer{font-size:11.5px;color:var(--mute);padding:6px 0 24px}
 <script>
 {
 const ST={live:'Live',pilot:'Pilot',built:'Built, not live',todo:'To build'};
-const GOALS={seo:'Search reach',subrev:'Subscription revenue',subnum:'Subscriber numbers',signup:'Quality sign-ups',ads:'Ad yield'};
+const GOALS={seo:'Search reach',subrev:'Subscription revenue',signup:'Quality sign-ups',ads:'Ad yield'};
 
 const layers=[
  {id:'src',t:'Sources',s:'Where data comes from'},
  {id:'wh',t:'Warehouse',s:'One place for all of it'},
  {id:'sem',t:'Semantic layer',s:'One meaning per word'},
  {id:'obj',t:'Objectives',s:'Goals and guardrails'},
- {id:'loop',t:'Harness loop',s:'Observe, propose, approve, measure',groups:['Observe','Propose','Approve','Measure + learn']},
+ {id:'loop',t:'Harness loop',s:'Sygnal: observe, act, steer, measure, learn',groups:['Observe','Act','Steer','Measure + learn']},
  {id:'ch',t:'Action channels',s:'Where approved actions land'}
 ];
 
@@ -180,6 +181,10 @@ const N=[
   {seo:'Shows what search readers do after they land: engagement and return visits.',subrev:'Shows where readers drop off: paywall, login wall, plan page, payment.',ads:'Sessions and engagement are the denominator for revenue per thousand sessions.'}],
  ['gsc','src',0,'live','Search Console','Queries, clicks, impressions and position for every page.','Used for impact pulls: Namma Krishi weekly search clicks 2 to 1,597; AQI 87,265 impressions but 445 clicks in 28 days.',
   {seo:'The main signal: finds search demand with no page and measures every SEO action.',subrev:'Guardrail: a paywall change must not cut search traffic.'}],
+ ['cmswf','src',0,'live','CMS workflow activity','Publish, republish and correction events per desk and story, hour by hour, joined with traffic. Read as workflow data: where work gets stuck, not who is slow.','Runs today as the Editorial Productivity dashboard, a separate CMS reporting service; usage by editors not confirmed.',
+  {seo:'Shows desk capacity and draft-to-publish time, so search suggestions never exceed what editors can review.',subrev:'Shows when premium stories are published, so upgrade prompts line up with fresh premium content.',ads:'Publishing rhythm by hour helps time ad and layout tests.'}],
+ ['cmsevents','src',0,'todo','CMS extension event tracking','The CMS extension (already live inside the editor) records key events the CMS logs miss: story opened, AI suggestion shown, accepted, edited or rejected, and time spent on each step. Read by desk and story type, not by person.','To build on the live CMS extension.',
+  {seo:'Acceptance rate of SEO, infographic and Also Read suggestions: the direct signal for whether the harness is helping editors.',subrev:'Shows how premium stories are packaged before they go out.'}],
  ['trends','src',0,'live','Trends + SERP checks','SEO dashboard: Google Trends topics plus ranking checks for DH.','Shipped tool (RSS for trends, API for ranking checks).',
   {seo:'Spots rising topics early, before Search Console shows the demand.'}],
  ['atrp','src',0,'live','AccessType + Razorpay','Subscribers, plans, renewals and payments, synced and matched across both systems.','Reconciliation tool matches AT and RP records, with renewal-aware search.',
@@ -187,7 +192,7 @@ const N=[
  ['archive','src',0,'live','Story archive + embeddings','90-day archive of DH and PV stories with embeddings, used for Also Read and topic grouping.','Also Read runs on about 500 articles a day; PV embedding switch raised AUC 0.61 to 0.88.',
   {seo:'Finds similar past stories and topic clusters, so the harness knows what already ranks.',subrev:'Groups premium stories by topic to see which topics convert.'}],
  ['comp','src',0,'live','Competitive research','Competitor sections tracked from sitemaps today. Adding competitor paywalls, prices, offers and sign-up incentives is to build.','Competitor-section tracking from sitemaps is part of the editorial analytics tools.',
-  {seo:'Topics and sections competitors cover that we do not.',subrev:'Benchmarks competitor prices and plans before we change ours.',subnum:'Competitor offers and free trials that may be pulling readers away.',signup:'Competitor sign-up incentives to match or beat.'}],
+  {seo:'Topics and sections competitors cover that we do not.',subrev:'Benchmarks competitor prices and plans before we change ours.',signup:'Competitor sign-up incentives to match or beat.'}],
  ['gam','src',0,'todo','Google Ad Manager','Ad impressions, revenue, fill and viewability by page and ad unit. Not connected yet.','',
   {subrev:'Guardrail: subscription changes must not cut ad revenue per reader beyond an agreed limit.',ads:'The core signal for ad yield.'}],
  ['mkt','src',0,'todo','Paid marketing platforms','Ad spend, campaigns, audiences and conversions from the paid marketing platforms, joined to GA4 by campaign tags. Not connected yet.','Why it matters: in August, ad spend rose about 46% but only about 45 of about 290 extra new subscribers came from paid marketing.',
@@ -218,7 +223,9 @@ const N=[
  ['guard','obj',0,'todo','Guardrails from other teams','Other teams\' goals become limits the harness must respect.','',
   {seo:'Headlines stay true to the story; premium pages keep the paywall; no thin pages.',subrev:'Ad revenue per reader within a limit; search traffic holds; breaking news stays free.',ads:'Page speed and engagement hold; premium readers stay ad-lite.'}],
  ['ux','obj',0,'todo','Reader experience guardrail','One shared limit every harness must respect: page speed (Core Web Vitals), engagement time, return visits, how often a reader sees prompts or popups, and opt-out and unsubscribe rates.','Parts are measured today (engagement time and return visits in GA4). Page speed tracking, prompt frequency and opt-out rates are to add.',
-  {seo:'Search changes must not slow pages or make stories harder to read.',subrev:'Upgrade prompts and reminders must not raise opt-outs or cut return visits.',subnum:'A harder paywall or more popups must not cut engagement or return visits.',signup:'Sign-up prompts and the login wall must not drive readers away or slow the page.',ads:'More ads must not slow pages or cut engagement time.'}],
+  {seo:'Search changes must not slow pages or make stories harder to read.',subrev:'Upgrade prompts and reminders must not raise opt-outs or cut return visits.',signup:'Sign-up prompts and the login wall must not drive readers away or slow the page.',ads:'More ads must not slow pages or cut engagement time.'}],
+ ['workload','obj',0,'todo','Editor workload guardrail','Suggestions must stay within what each desk can review, and draft-to-publish time must not get worse.','To build on the CMS workflow data. Every goal that sends work to editors respects it.',
+  {seo:'Caps SEO, AQI and data-story drafts per desk per shift; keeps draft-to-publish time from slipping.',subrev:'Premium packaging requests to editors stay within desk capacity.'}],
  ['contact','obj',0,'todo','Contact limits per reader','A cap on messages per reader across push, email and WhatsApp.','',
   {subrev:'Stops renewal and win-back messages from spamming readers.'}],
 
@@ -226,8 +233,10 @@ const N=[
   {seo:'Flags breakout topics to package and optimise while they rise.'}],
  ['discover','loop',0,'pilot','Discover predictions','Scores every PV story before publishing for its chance of 1,500+ Discover clicks in 8 days.','Shadow mode from 16 Dec 2026; backtest: 82% of stories rated high reached the bar.',
   {seo:'Tells editors which stories to package and push for Discover.'}],
+ ['bottlenecks','loop',0,'todo','Workflow bottlenecks','Finds the steps, hours and story types where work gets stuck or corrections cluster, so the harness can propose fixes.','To build. The kind of finding behind print-to-digital automation (it removed manual work that took about 70% of the digital team\'s time) and SEO generation (about 2 minutes saved per article).',
+  {seo:'Spots where stories wait before SEO or publishing, using CMS workflow data and extension events, and proposes the next automation.'}],
  ['propensity','loop',0,'todo','Subscribe propensity model','Predicts each reader\'s chance of subscribing from behaviour, traffic source and topics, trained on who actually subscribed.','To build. Same method as Discover predictions (calibrated model, walk-forward backtest), applied to readers instead of stories.',
-  {signup:'Targets sign-up prompts and paid audiences at readers likely to subscribe.',subnum:'Ranks who gets a subscribe offer first.',subrev:'Avoids discounting readers who would pay full price.'}],
+  {signup:'Targets sign-up prompts and paid audiences at readers likely to subscribe.',subrev:'Avoids discounting readers who would pay full price.'}],
  ['engscore','loop',0,'todo','Engaged reader score','Scores each reader by visits, depth, return frequency and premium story views, using the shared definition of an engaged reader.','To build; needs BigQuery and the identity join.',
   {subrev:'Decides who gets a subscribe prompt: engaged non-subscribers see an offer, casual readers do not. For subscribers, flags who is ready for a longer plan or the ePaper bundle.',ads:'Engaged readers can be kept on a lighter ad load to protect return visits.'}],
  ['signals','loop',0,'todo','Drop-off + churn signals','Detects drop-offs and at-risk readers from BigQuery data.','',
@@ -244,7 +253,7 @@ const N=[
   {seo:'Every search action is approved by an editor.'}],
  ['desk','loop',2,'pilot','Editor desk','Dharane drafts land in To do, Published or Not using.','Pilot with editorial.',
   {seo:'Approval queue for data-led stories.'}],
- ['queue','loop',2,'todo','Approval queue: subs, marketing, ad ops','A queue where the owning team approves, edits or rejects each proposed action.','',
+ ['queue','loop',2,'todo','Approval queue: subs, marketing, ad ops','Where the owning team approves the policy and boundaries once, then handles only exceptions and reviews experiment results.','',
   {subrev:'Subscriptions team approves meter changes and messages.',ads:'Ad ops approves ad changes.'}],
  ['ab','loop',3,'built','A/B testing tool','Self-built: visual variants, traffic splits, conversion goals, lift vs control.','Standalone project; not yet used at DH or PV.',
   {seo:'Tests page and module changes against a control.',subrev:'Runs meter and paywall tests with a holdout.',ads:'Runs ad placement tests with a holdout.'}],
@@ -270,7 +279,7 @@ const N=[
  ['push','ch',0,'built','Web push','Morning push for the calendar, on a branch.','Built; not live.',
   {subrev:'Subscribe nudges for engaged opted-in readers, renewal reminders for subscribers, win-back for lapsed ones.'}],
  ['audiences','ch',0,'todo','Paid campaigns + audiences','Sends high-propensity segments to ad platforms as lookalike or retargeting audiences, and pauses spend on sources that bring low-quality sign-ups.','To build.',
-  {signup:'Spend goes to people like our future subscribers, not cheap clicks.',subnum:'Retargets engaged readers who have not subscribed.'}],
+  {signup:'Spend goes to people like our future subscribers, not cheap clicks.'}],
  ['email','ch',0,'todo','Reader email','Triggered email to a reader segment after approval.','',
   {subrev:'Renewal reminders and win-back offers.'}],
  ['wa','ch',0,'todo','WhatsApp messaging','Business messages to opted-in readers, using approved templates.','',
@@ -281,72 +290,64 @@ const N=[
 const OV={
  ga4:{signup:'Registration funnel: login wall views, sign-up starts and completions by source.'},
  gsc:{signup:'Search entry pages that bring readers who later register.'},
- atrp:{subrev:'Plans, prices, renewals and failed payments: revenue per subscriber and plan mix.',subnum:'Active subscribers, new vs renewing, and lapses.',signup:'Which registered readers went on to subscribe: the training data for the propensity model.'},
- mkt:{subrev:'Revenue per paid subscriber by campaign.',subnum:'Cost per subscriber by campaign; organic vs paid growth.',signup:'Spend, audiences and cost per sign-up by campaign.'},
+ atrp:{subrev:'Plans, prices, renewals and failed payments: revenue per subscriber and plan mix.',signup:'Which registered readers went on to subscribe: the training data for the propensity model.'},
+ mkt:{subrev:'Revenue per paid subscriber by campaign.',signup:'Spend, audiences and cost per sign-up by campaign.'},
  msgdata:{signup:'How new sign-ups respond to welcome messages.'},
  bq:{signup:'Joins sign-ups to later subscriptions.'},
  identity:{signup:'Links a sign-up to the same reader\'s later subscription.'},
- shared:{subrev:'Defines revenue per subscriber, plan mix and net revenue after discounts.',subnum:'Defines subscriber states: registered, active, lapsing, lapsed.',signup:'Defines a quality sign-up: propensity above an agreed threshold.'},
+ shared:{subrev:'Defines revenue per subscriber, plan mix and net revenue after discounts.',signup:'Defines a quality sign-up: propensity above an agreed threshold.'},
  numcheck:{signup:'Same check for sign-up figures.'},
- objective:{subrev:'Objective: more subscription revenue per week (price, plan mix, renewals, upgrades).',subnum:'Objective: more active subscribers.',signup:'Objective: more sign-ups from readers likely to subscribe.'},
- guard:{subrev:'Subscriber numbers must not fall; ad revenue per reader within a limit; breaking news stays free.',subnum:'Revenue per subscriber stays above an agreed floor, so growth is not bought with deep discounts; ad revenue per reader within a limit.',signup:'Propensity above threshold; cost per quality sign-up within budget; the login wall must not cut search traffic.'},
+ objective:{subrev:'Objective: more subscription revenue per week (price, plan mix, renewals, upgrades).',signup:'Objective: more sign-ups from readers likely to subscribe.'},
+ guard:{subrev:'The subscriber base must not shrink; ad revenue per reader within a limit; breaking news stays free.',signup:'Propensity above threshold; cost per quality sign-up within budget; the login wall must not cut search traffic.'},
  contact:{signup:'Welcome and nudge messages stay within contact limits.'},
- engscore:{subrev:'Flags subscribers ready for a longer plan or the ePaper bundle.',subnum:'Decides who gets a subscribe offer: engaged non-subscribers see one, casual readers do not.',signup:'Engaged anonymous readers are asked to sign up first.'},
- signals:{subrev:'Finds subscribers due to renew with falling visits, and failed payments.',subnum:'Finds paywall drop-offs and lapsed subscribers worth winning back.'},
+ engscore:{subrev:'Flags subscribers ready for a longer plan or the ePaper bundle.',signup:'Engaged anonymous readers are asked to sign up first.'},
+ signals:{subrev:'Finds subscribers due to renew with falling visits, and failed payments.'},
  proposer:{signup:'Proposes sign-up prompts and audiences, each with a holdout.'},
- queue:{subrev:'Subscriptions team approves offers and prices.',subnum:'Subscriptions team approves meter changes and messages.',signup:'Marketing approves audiences and prompts.'},
+ queue:{subrev:'Subscriptions team approves offers and prices.',signup:'Marketing approves audiences and prompts.'},
  ab:{signup:'Tests sign-up prompts against a holdout.'},
- revtrack:{subrev:'Measures subscription revenue for each change.',subnum:'Tracks new subscribers and renewals.'},
- holdouts:{subrev:'Prove an upgrade offer or reminder caused the revenue.',subnum:'Prove a meter change or offer caused the new subscribers.',signup:'Prove a prompt brought sign-ups that later subscribe.'},
+ revtrack:{subrev:'Measures subscription revenue for each change.'},
+ holdouts:{subrev:'Prove an upgrade offer or reminder caused the revenue.',signup:'Prove a prompt brought sign-ups that later subscribe.'},
  onsite:{signup:'Login wall and registration prompts.'},
- prompts:{subrev:'Upgrade prompt: monthly to yearly plan, or the ePaper bundle.',subnum:'Subscribe offer for engaged readers at the right moment, for example after the third premium story this week.',signup:'Sign-up prompt for high-propensity anonymous readers only.'},
- push:{subrev:'Renewal reminders and upgrade offers for subscribers.',subnum:'Subscribe nudges for engaged opted-in readers; win-back for lapsed ones.',signup:'Asks opted-in anonymous readers to register.'},
- email:{subrev:'Renewal reminders and upgrade offers.',subnum:'Win-back offers to lapsed subscribers.',signup:'Welcome series that moves new sign-ups toward a subscription.'},
- wa:{subrev:'Renewal reminders where email is ignored.',subnum:'Win-back where email is ignored.'}
+ prompts:{subrev:'Upgrade prompt: monthly to yearly plan, or the ePaper bundle.',signup:'Sign-up prompt for high-propensity anonymous readers only.'},
+ push:{subrev:'Renewal reminders and upgrade offers for subscribers.',signup:'Asks opted-in anonymous readers to register.'},
+ email:{subrev:'Renewal reminders and upgrade offers.',signup:'Welcome series that moves new sign-ups toward a subscription.'},
+ wa:{subrev:'Renewal reminders where email is ignored.'}
 };
-N.forEach(n=>{const u=n[7];if(u.subrev&&!u.subnum)u.subnum=u.subrev;Object.assign(u,OV[n[0]]||{})});
+N.forEach(n=>{const u=n[7];Object.assign(u,OV[n[0]]||{})});
 const byId=Object.fromEntries(N.map(n=>[n[0],n]));
 
 const WALK={
  seo:{o:'More Google Search and Discover clicks on DH and PV.',
-  g:'Headlines stay true to the story; premium pages keep the paywall; no thin pages; editors approve every change.',
+  g:'Headlines stay true to the story; premium pages keep the paywall; no thin pages; editors approve every change; drafts stay within desk capacity.',
   p:[['live','SEO on 95% of articles, up from 30%'],['live','Namma Krishi weekly search clicks 2 to 1,597'],['live','Calendar weekly search clicks 0 to 368'],['built','AQI: 87,265 impressions, 445 clicks in 28 days, page built']],
-  s:[['Observe','Search Console shows AQI demand with no page: 87,265 impressions, 445 clicks in 28 days. Discover predictions score each PV story.',['gsc','trends','discover','rtboards']],
-     ['Propose','Launch AQI pages and daily AQI drafts; generate SEO fields; flag likely Discover stories for packaging.',['aqidrafts','aisugg','dharane','airules']],
-     ['Approve','Editors approve drafts and SEO fields inside the CMS. Nothing auto-publishes.',['cmsappr','desk']],
-     ['Act','Publish the pages and stories; share as carousels and reels.',['prog','aqipages','cmsch','social']],
-     ['Measure + learn','Search clicks vs similar pages left alone. Keep the pattern if it works, as Namma Krishi did.',['gsc','holdouts','evals','bq','ux']]]},
+  s:[['Observe','Search Console shows AQI demand with no page: 87,265 impressions, 445 clicks in 28 days. Discover predictions score each PV story. Workflow data shows how much the desk can take on.',['gsc','trends','discover','rtboards','cmswf','cmsevents','bottlenecks']],
+     ['Act: propose','Launch AQI pages and daily AQI drafts; generate SEO fields; flag likely Discover stories for packaging.',['aqidrafts','aisugg','dharane','airules']],
+     ['Steer','Editorial sets the rules once (page types, topics, style). Content is different: editors still approve each draft and SEO field in the CMS, and nothing auto-publishes. Drafts stay within desk capacity.',['cmsappr','desk','workload']],
+     ['Act: deliver','Publish the pages and stories; share as carousels and reels.',['prog','aqipages','cmsch','social']],
+     ['Measure + learn','Search clicks vs similar pages left alone. Keep the pattern if it works, as Namma Krishi did. Track how often editors accept the suggestions.',['gsc','cmsevents','holdouts','evals','bq','ux']]]},
  subrev:{o:'More subscription revenue per week: price, plan mix, renewals and upgrades.',
-  g:'Subscriber numbers must not fall; ad revenue per reader within a limit; breaking news stays free; contact limits.',
+  g:'The subscriber base must not shrink; ad revenue per reader within a limit; breaking news stays free; contact limits.',
   p:[['live','Premium launch: subscription revenue +63%'],['live','Revenue per new DH subscriber up about 85% from August to October'],['live','DH yearly sign-ups about 37 to 88 a month, prices unchanged'],['live','With the ePaper revamp: about 2.35x']],
   s:[['Observe','Engaged monthly subscribers who have not moved to yearly; renewals due with falling visits, unopened emails or failed payments.',['atrp','engscore','signals','msgdata','identity']],
-     ['Propose','Offer a yearly plan or the ePaper bundle to engaged monthly subscribers; remind at-risk renewals early; no discount for readers likely to pay full price.',['proposer','propensity','shared','guard','comp']],
-     ['Approve','The subscriptions team approves offers and prices. Contact limits are checked.',['queue','contact']],
-     ['Act','Upgrade prompt on site; reminder by email, push or WhatsApp.',['prompts','email','push','wa']],
-     ['Measure + learn','Revenue per subscriber and renewal rate vs the holdout; subscriber numbers as the guardrail.',['revtrack','ab','holdouts','msgdata','ux']]]},
- subnum:{o:'More active subscribers.',
-  g:'Revenue per subscriber stays above an agreed floor (no growth bought with deep discounts); ad revenue per reader within a limit; search traffic holds; contact limits.',
-  p:[['live','About 290 extra new subscribers in August; only about 45 from paid marketing'],['live','Website-started purchases rose from 20% to 55% of DH purchases (Aug to Sep)'],['live','Freemium ePaper, OTP login, one payment gateway']],
-  s:[['Observe','Search readers leave at the paywall; engaged readers keep reading but have not subscribed; lapsed subscribers worth winning back.',['ga4','engscore','propensity','signals','comp']],
-     ['Propose','One free premium story for search readers; a subscribe offer for engaged readers; a win-back offer for lapsed ones. Each with a holdout.',['proposer','shared','objective','guard']],
-     ['Approve','The subscriptions team approves in the queue. Contact limits are checked.',['queue','contact']],
-     ['Act','Change the meter; show the targeted popup or banner; send push, email or WhatsApp; retarget engaged readers.',['onsite','prompts','push','email','wa','audiences']],
-     ['Measure + learn','New and active subscribers vs the holdout, net of paid marketing; revenue per subscriber as the guardrail.',['ab','revtrack','holdouts','mkt','gam','ux']]]},
+     ['Act: propose','Offer a yearly plan or the ePaper bundle to engaged monthly subscribers; remind at-risk renewals early; no discount for readers likely to pay full price.',['proposer','propensity','shared','guard','comp']],
+     ['Steer','The subscriptions team approves the policy once: who qualifies, which offers, the revenue floor, contact limits. After that only exceptions and experiment reviews come to them.',['queue','contact']],
+     ['Act: deliver','Upgrade prompt on site; reminder by email, push or WhatsApp.',['prompts','email','push','wa']],
+     ['Measure + learn','Revenue per subscriber and renewal rate vs the holdout; the size of the subscriber base as the guardrail.',['revtrack','ab','holdouts','msgdata','ux']]]},
  signup:{o:'More registered readers who are likely to subscribe, not just more sign-ups.',
   g:'Propensity above an agreed threshold; cost per quality sign-up within budget; the login wall must not cut search traffic.',
   p:[['live','Login wall tracked in GA4; observed login mix: Google Single Tap 98.11%, mobile OTP 1.50%, email OTP 0.38%'],['live','August: only about 45 of about 290 extra new subscribers came from paid marketing'],['todo','Propensity model and paid audiences to build']],
   s:[['Observe','Which sources, topics and behaviours bring readers who later subscribe; score every anonymous reader.',['ga4','mkt','identity','propensity','comp']],
-     ['Propose','Show the sign-up prompt only to high-propensity readers; move paid spend to audiences that look like past subscribers.',['proposer','shared','guard']],
-     ['Approve','Marketing approves the audiences and prompts.',['queue']],
-     ['Act','Sign-up prompt and login wall; lookalike audiences in ad platforms; a welcome email series.',['onsite','prompts','audiences','email']],
+     ['Act: propose','Show the sign-up prompt only to high-propensity readers; move paid spend to audiences that look like past subscribers.',['proposer','shared','guard']],
+     ['Steer','Marketing approves the policy once: propensity threshold, audiences, budget. After that only exceptions (cost per sign-up outside limits) and experiment reviews come to them.',['queue']],
+     ['Act: deliver','Sign-up prompt and login wall; lookalike audiences in ad platforms; a welcome email series.',['onsite','prompts','audiences','email']],
      ['Measure + learn','Sign-ups, and how many subscribe within 30 days, vs the holdout; cost per quality sign-up.',['holdouts','ab','atrp','mkt','ux']]]},
  ads:{o:'More ad revenue per thousand sessions.',
   g:'Premium readers stay ad-lite; editorial layout rules.',
   p:[['todo','Needs Ad Manager data and the reader identity join first']],
   s:[['Observe','Ad revenue per thousand sessions by section and story type.',['gam','ga4','bq','signals']],
-     ['Propose','Change ad density or placement for one section, with a holdout.',['proposer','shared','guard']],
-     ['Approve','Ad ops approves; editorial layout rules are checked.',['queue','guard']],
-     ['Act','The change goes in as a pull request that developers review.',['fepr','onsite']],
+     ['Act: propose','Change ad density or placement for one section, with a holdout.',['proposer','shared','guard']],
+     ['Steer','Ad ops approves the rules once: ad density per section and layout limits. Code changes still get developer review; only exceptions and test results come back.',['queue','guard']],
+     ['Act: deliver','The change goes in as a pull request that developers review.',['fepr','onsite']],
      ['Measure + learn','Revenue per thousand sessions and engagement vs the holdout.',['ab','holdouts','ux']]]}
 };
 
@@ -399,7 +400,7 @@ function renderWalk(){
   }
   const w=WALK[goal];
   $('walk').innerHTML=`<h3>One loop, step by step: ${esc(GOALS[goal])}</h3><p class="lede">Hover or click a step to light up the systems behind it.</p>
-  <div class="steps">${w.s.map(([t,d,ids],i)=>`<button class="step${t==='Approve'?' appr':''}" data-i="${i}"><h4>${esc(t)}</h4><p>${esc(d)}</p><div class="uses">${ids.map(id=>esc(byId[id][4])).join(' · ')}</div></button>`).join('')}</div>`;
+  <div class="steps">${w.s.map(([t,d,ids],i)=>`<button class="step${t==='Steer'?' appr':''}" data-i="${i}"><h4>${esc(t)}</h4><p>${esc(d)}</p><div class="uses">${ids.map(id=>esc(byId[id][4])).join(' · ')}</div></button>`).join('')}</div>`;
   $('goalcard').innerHTML=`<h3>${esc(GOALS[goal])}</h3><p class="lede">${esc(w.o)}</p><dl class="gd"><dt>Guardrails</dt><dd>${esc(w.g)}</dd><dt>Shared</dt><dd><b>Reader experience:</b> page speed, engagement time, return visits, prompt frequency and opt-outs must hold. Applies to every goal.</dd></dl>
   <div class="proof">${w.p.map(([s,t])=>`<div><span class="pill ${s}">${esc(ST[s])}</span><span>${esc(t)}</span></div>`).join('')}</div>`;
 }

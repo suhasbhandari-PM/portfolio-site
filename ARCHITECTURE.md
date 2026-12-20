@@ -138,7 +138,7 @@ from generic templates (no cream-and-serif look, no all-caps labels, no identica
 - `public/growth-harness/index.html` (growth harness system map for DH and PV) and `public/growth-harness/sage-sygnal.html`
   (AlphaSygnal's Sage and Sygnal applied to subscriber retention): standalone HTML for interviews, served at
   `/portfolio-site/growth-harness/`. Public by link, but no nav item, card, project entry or sitemap entry points to
-  them (user decision 2026-12-20). They are not built by Astro and do not use `global.css`. Source notes are in
+  them (user decision 2026-12-20). They are not built by Astro and do not use `global.css`; they borrow the site's type (Schibsted Grotesk, Newsreader), ink rules and sharp corners but keep their own colours. The system map has four goal tabs (Search reach, Subscription revenue, Quality sign-ups, Ad yield) and uses Sygnal's step names for its loop. Source notes are in
   `docs/growth-harness/`. Public-content limits apply: subscription revenue only as percentages or multiples.
 
 ## Build and deploy

@@ -66,6 +66,8 @@ flowchart TB
 | Google Ad Manager (GAM) | Impressions, revenue, fill, viewability by page and ad unit | GAM reporting API on a schedule, or Data Transfer files if the account supports it |
 | AccessType + Razorpay (AT/RP) | Subscribers, plans, renewals, payments, failures | AT and Razorpay APIs (sync and matching already built) |
 | Story archive | Embeddings, similar stories, topic groups | Existing Also Read data API |
+| CMS workflow activity | Publish, republish and correction events per desk and story, with traffic | Editorial Productivity reporting service (running) |
+| CMS extension events | Suggestion shown, accepted, edited or rejected; time per step; read by desk, not person | To build in the live CMS extension |
 | Paid marketing platforms | Ad spend, campaigns, audiences, conversions | Platform APIs or exports, joined to GA4 by campaign tags (platforms to confirm) |
 | Messaging engagement | Push, email and WhatsApp delivery, opens, clicks, opt-outs | From each messaging provider once chosen |
 
@@ -99,12 +101,15 @@ Example (subscriptions harness):
 
 Goals on the diagram (`index.html`), each one harness:
 - **Search reach:** Search and Discover clicks.
-- **Subscription revenue:** price, plan mix, renewals, upgrades. Guardrail: subscriber numbers must not fall.
-- **Subscriber numbers:** active subscribers. Guardrail: revenue per subscriber stays above a floor, so growth is not bought with discounts.
+- **Subscription revenue:** price, plan mix, renewals, upgrades. Guardrail: the subscriber base must not shrink.
 - **Quality sign-ups:** registrations from readers with a high propensity to subscribe (a propensity model scores readers; paid audiences target lookalikes). Guardrail: cost per quality sign-up.
 - **Ad yield:** ad revenue per thousand sessions.
 
 Shared guardrail for every harness: **reader experience**. Page speed (Core Web Vitals), engagement time, return visits, prompt and popup frequency per reader, and opt-out and unsubscribe rates must hold. UI and UX work is an action channel and this guardrail, not a goal of its own.
+
+Second shared guardrail where editors are involved: **editor workload**. Suggestions stay within desk capacity and draft-to-publish time must not worsen. A workflow-bottleneck signal (to build) finds where work gets stuck, so the harness can propose the next automation.
+
+Steer works at policy level: each owning team approves the policy and boundaries once, then sees only exceptions and experiment reviews. Editorial content is the exception: editors still approve every draft.
 
 Competitive research (competitor sections today; prices, offers and sign-up incentives to add) is a source, not a goal.
 
