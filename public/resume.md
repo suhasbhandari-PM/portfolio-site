@@ -30,7 +30,7 @@ Product team of 8 (3 developers, 2 QA, 1 designer, 1 APM, 1 data analyst) | ~12M
 - **Print-to-digital pipeline:** ingests print ePaper copy, uses an LLM layer for SEO and section assignment, and feeds a wirefeed the CMS ingests automatically; removed manual work that took about 70% of the digital desk's time
 - **Namma Krishi Prices** ([live](https://www.prajavani.net/agriculture/dharane)): daily scraper for 147 commodities across 177 markets, bilingual static site with embeds for stories; built while directing an APM and a designer; weekly search clicks from 2 to 1,597, about 2,000 to 2,500 weekly users
 - **Election widgets for Bihar and five 2026 state elections:** D3 constituency maps, live seat tallies and key-battle cards, with Apps Script as a secure data layer and live/static cache split; 200K users during live coverage ([demo](https://dh-sandbox-web.quintype.io/assam-elections-2026-lp))
-- **Data tools:** hourly editorial analytics dashboard with story lifecycle classes ([demo](https://suhasbhandari-pm.github.io/Editorial-Insights-Public/)); Razorpay and AccessType reconciliation ([demo](https://suhasbhandari-pm.github.io/Razorpay-AT-Public/))
+- **Data tools:** hourly editorial analytics dashboard with story lifecycle classes ([demo](https://suhasbhandari-pm.github.io/Editorial-Insights-Public/))
 
 #### Products led
 
