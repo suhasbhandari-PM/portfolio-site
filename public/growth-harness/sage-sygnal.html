@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sage and Sygnal at DH and PV: subscriber retention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--pink:#ff5c8a;--bg:#f2f4f7;--card:#fff;--ink:#0d1b2a;--mute:#6b7684;--line:#dde2e8;--sage:#0f766e;--syg:#7c3aed;--live:#17915a;--pilot:#d98a00;--built:#2f6fe4;--todo:#97a1ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:16px 28px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.top small{color:#8fd3ff;font-size:12.5px;font-weight:500}
+h1{margin:2px 0 0;font-size:27px;line-height:1.1;font-weight:300}
+h1 b{font-weight:600}
+.goal{border-left:3px solid var(--pink);padding-left:14px;font-size:13.5px;color:#dbe7f3}
+.goal b{color:#fff}
+.wrap{padding:14px 28px 10px;max-width:1480px;margin:0 auto}
+.lane{background:var(--card);border-radius:12px;padding:10px 12px 12px;border-top:4px solid var(--c);margin-bottom:10px}
+.sage{--c:var(--sage)}.syg{--c:var(--syg)}
+.lh{display:flex;gap:10px;align-items:baseline;margin:0 2px 8px}
+.lh h2{margin:0;font-size:19px;font-weight:600;color:var(--c)}
+.lh span{font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{position:relative;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:5px}
+.card:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:6px;font-size:20px;font-weight:600;color:var(--c)}
+.card h3{margin:0;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.card h3 i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;font-size:10.5px;display:grid;place-items:center;flex:none}
+.their{font-size:11.5px;color:var(--mute);margin:0}
+.their::before{content:"Their product: ";font-weight:600}
+.mine{font-size:12.8px;margin:0;line-height:1.35}
+.mine::before{content:"My plan: ";font-weight:600;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto;padding-top:3px}
+.chip{font-size:10.5px;padding:1px 6px;border-radius:5px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--sc)}
+.chip.live{--sc:var(--live)}.chip.pilot{--sc:var(--pilot)}.chip.built{--sc:var(--built)}
+.chip.todo{border:1px dashed var(--todo);color:#4a5562}
+.card.act{background:#fff;border:1.5px solid var(--navy)}
+.card.act h3 i{background:var(--navy)}
+.card.steer{border:2px solid var(--pink)}
+.vis{font-size:10px;font-weight:600;color:var(--pilot)}
+.loop{margin:7px 0 0 calc(100%/6 + 8px);height:12px;border:1.5px solid var(--syg);border-top:0;border-radius:0 0 10px 10px;position:relative}
+.loop::before{content:"";position:absolute;left:-6px;top:-8px;border:5.5px solid transparent;border-bottom:8px solid var(--syg)}
+.loop span{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;background:var(--card);padding:0 8px;font-size:11px;color:var(--syg);white-space:nowrap}
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:stretch}
+.box{background:var(--card);border-radius:12px;padding:10px 14px;font-size:12.8px}
+.box b{font-weight:600}
+.legend{display:flex;gap:10px;align-items:center;font-size:11.5px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.note{font-size:11px;color:var(--mute);margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <small>My understanding of AlphaSygnal's Sage and Sygnal, worked through on my own company</small>
+    <h1><b>Keeping subscribers</b> at Deccan Herald and Prajavani</h1>
+  </div>
+  <div class="goal"><b>Goal:</b> more subscribers renew on time, and more lapsed subscribers come back.<br><b>Guardrails:</b> no discounting below an agreed revenue floor; contact limits and consent; page speed, engagement and opt-outs must hold.</div>
+</header>
+
+<main class="wrap">
+  <section class="lane sage">
+    <div class="lh"><h2>Sage</h2><span>builds the harness for this goal, once</span></div>
+    <div class="row" id="sage"></div>
+  </section>
+  <section class="lane syg">
+    <div class="lh"><h2>Sygnal</h2><span>runs it every day. Follow one subscriber through the loop.</span></div>
+    <div class="row" id="syg"></div>
+    <div class="loop"><span>Learn feeds the next round of Observe</span></div>
+  </section>
+
+  <div class="foot">
+    <div class="box"><b>Already in place at DH and PV:</b> AccessType and Razorpay records synced and matched; GA4 reading data and funnel events; a revenue tracker (renewal revenue up 10 to 13% after the premium launch); offline evaluation, backtesting and rollback habits from Also Read and Discover predictions.</div>
+    <div class="box"><b>The same flow at a lender:</b> renewal due becomes a loan at risk of balance transfer; the reminder becomes a retention offer; the revenue floor becomes a rate floor.</div>
+    <div class="box legend"><span><i style="background:var(--live)"></i>live</span><span><i style="background:var(--pilot)"></i>pilot</span><span><i style="background:var(--built)"></i>built, not live</span><span><i style="border:1px dashed var(--todo)"></i>to build</span></div>
+  </div>
+  <p class="note">Step names are from alphasygnal.com; Maintain and Learn are product vision there. The DH and PV side is my proposal: it builds on live systems, and no outcomes are claimed for it.</p>
+</main>
+
+<script>
+{
+const L='live',P='pilot',B='built',T='todo';
+// [step, their product, my plan, [[status, system]], class, flag]
+const SAGE=[
+ ['Understand','Turns a business goal into a measurable objective.','Agree the goal with the subscriptions team: on-time renewal rate and win-backs per month, with the guardrails above.',[[T,'Objective + guardrails'],[L,'Revenue tracker']]],
+ ['Discover','Profiles the enterprise: systems, data, processes.','Map where the answers live: subscriptions and payments in AccessType and Razorpay, reading in GA4 and the CMS, messaging data still to connect.',[[L,'AccessType + Razorpay'],[L,'GA4'],[L,'Quintype CMS'],[T,'Messaging data']]],
+ ['Engineer context','Builds the semantic layer and persistent memory.','Link each subscriber\'s reading to their subscription in BigQuery. Define states: active, renewal due, lapsing, lapsed. Remember what each one has been sent.',[[T,'BigQuery'],[T,'Identity join'],[T,'Subscriber states']]],
+ ['Assemble','Assembles decision policies, workflows and human oversight.','Rules for who gets a reminder, when, on which channel and with which offer. The subscriptions team approves through a queue.',[[T,'Decision rules'],[T,'Approval queue'],[T,'Contact limits']]],
+ ['Evaluate','Tests the harness before it goes live.','Backtest on past renewals: would the at-risk score have flagged the subscribers who lapsed? Same method as the Discover predictions backtest.',[[P,'Backtest method'],[B,'A/B testing tool']]],
+ ['Maintain','Keeps the harness current as the business changes.','Refresh the score and rules as plans, prices and seasons change, with staged cutover and rollback as Also Read runs today.',[[L,'Staged cutover + rollback']],'',1]
+];
+const SYG=[
+ ['Activate','The harness goes live for the objective.','Start small: DH subscribers due to renew in the next 30 days.',[[T,'Pilot group']],'act'],
+ ['Observe','Watches for signals.','A DH monthly subscriber renews in 10 days. Their visits have dropped and they stopped opening emails.',[[L,'AccessType + Razorpay'],[L,'GA4'],[T,'At-risk score'],[T,'Messaging data']]],
+ ['Act','Proposes and takes action toward the objective.','Propose a reminder on WhatsApp, where this group responds, showing the stories they read most. A matched holdout gets the standard reminder only.',[[T,'Action proposer'],[T,'WhatsApp'],[T,'Email'],[B,'Web push']]],
+ ['Steer','People approve, defer or change.','The subscriptions team approves the campaign and edits the wording. The system checks the revenue floor and contact limits first.',[[T,'Approval queue'],[T,'Guardrail check']],'steer'],
+ ['Measure','Measures what the harness adds.','Renewal rate against the holdout, plus revenue per subscriber and opt-outs as guardrails.',[[L,'Revenue tracker'],[T,'Holdout'],[T,'Opt-out tracking']]],
+ ['Learn','Improves from outcomes.','If WhatsApp lifts renewals over the holdout, keep it for this group. If a discount adds no renewals, stop offering it.',[[T,'Keep or roll back']],'',1]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=(s,i)=>`<div class="card ${s[4]||''}"><h3><i>${i+1}</i>${esc(s[0])}</h3>${s[5]?'<span class="vis">Product vision on their site</span>':''}<p class="their">${esc(s[1])}</p><p class="mine">${esc(s[2])}</p><div class="chips">${s[3].map(([st,n])=>`<span class="chip ${st}">${esc(n)}</span>`).join('')}</div></div>`;
+document.getElementById('sage').innerHTML=SAGE.map(card).join('');
+document.getElementById('syg').innerHTML=SYG.map(card).join('');
+}
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@ src/
   lib.ts                   base-path URL helper, sort
 public/favicon.svg
 public/logos/             employer and university logos (taken from each brand's own site or its Wikipedia article)
+public/growth-harness/    unlisted standalone pages (see Unlisted pages); docs in docs/growth-harness/, not served
 .github/workflows/deploy.yml   build and deploy to GitHub Pages on push to main
 ```
 
@@ -131,6 +132,14 @@ from generic templates (no cream-and-serif look, no all-caps labels, no identica
 - `src/pages/sitemap.xml.ts` lists home, All work and every case study; each page links it in `<head>`.
   `src/pages/robots.txt.ts` allows everything. On the `/portfolio-site` project URL crawlers read robots.txt only at
   the domain root, so submit the sitemap in Google Search Console; robots.txt starts to count on a custom domain.
+
+## Unlisted pages
+
+- `public/growth-harness/index.html` (growth harness system map for DH and PV) and `public/growth-harness/sage-sygnal.html`
+  (AlphaSygnal's Sage and Sygnal applied to subscriber retention): standalone HTML for interviews, served at
+  `/portfolio-site/growth-harness/`. Public by link, but no nav item, card, project entry or sitemap entry points to
+  them (user decision 2026-12-20). They are not built by Astro and do not use `global.css`. Source notes are in
+  `docs/growth-harness/`. Public-content limits apply: subscription revenue only as percentages or multiples.
 
 ## Build and deploy
 
